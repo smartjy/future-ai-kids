@@ -1,0 +1,40 @@
+{{- /*
+  댓글: Cusdis (https://cusdis.com) — 로그인 없이 닉네임으로 쓰고, 관리자가 승인한 댓글만 보인다.
+  appId는 hugo.yaml의 params.cusdis.appId. 비어 있으면 댓글 영역을 그리지 않는다.
+  pageId는 글 주소(RelPermalink)로 고정해 두어야 이미 달린 댓글이 글과 계속 이어진다.
+*/ -}}
+{{- with site.Params.cusdis.appId }}
+<section class="comments" aria-labelledby="comments-title">
+  <h2 id="comments-title">댓글</h2>
+  <p class="comments-note">댓글은 확인한 뒤에 보여요. 학생 이름, 학교, 사는 동네는 적지 말아 주세요.</p>
+  <div id="cusdis_thread"
+    data-host="{{ site.Params.cusdis.host | default "https://cusdis.com" }}"
+    data-app-id="{{ . }}"
+    data-page-id="{{ $.RelPermalink }}"
+    data-page-url="{{ $.Permalink }}"
+    data-page-title="{{ $.Title }}"
+    data-theme="auto"></div>
+</section>
+<script>
+  window.CUSDIS_LOCALE = {
+    powered_by: "Cusdis 댓글",
+    post_comment: "댓글 남기기",
+    loading: "불러오는 중…",
+    email: "이메일 (선택)",
+    nickname: "닉네임",
+    reply_placeholder: "댓글을 적어 주세요",
+    reply_btn: "답글",
+    sending: "보내는 중…",
+    mod_badge: "선생님",
+    content_is_required: "내용을 적어 주세요",
+    nickname_is_required: "닉네임을 적어 주세요",
+    comment_has_been_sent: "댓글이 접수됐어요. 확인한 뒤에 보여요."
+  };
+</script>
+<script async defer src="{{ site.Params.cusdis.host | default "https://cusdis.com" }}/js/cusdis.es.js"></script>
+<style>
+  .comments { margin-top: var(--gap); padding-top: var(--gap); border-top: 1px solid var(--border); }
+  .comments h2 { font-size: 1.25rem; margin-bottom: .5rem; }
+  .comments-note { color: var(--secondary); font-size: .9rem; margin-bottom: 1rem; }
+</style>
+{{- end }}

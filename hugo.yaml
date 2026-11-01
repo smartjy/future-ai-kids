@@ -40,6 +40,10 @@ params:
     Content: 학생들이 팀을 이뤄 매주 AI로 하나씩 만들어가는 수업이에요.
   fuseOpts:
     keys: [title, summary, content]
+  # 댓글: Cusdis. appId는 cusdis.com 대시보드의 공개 ID(비밀 값 아님). 비우면 댓글 영역이 안 나온다.
+  cusdis:
+    host: https://cusdis.com
+    appId: ""
 
 menu:
   main:
