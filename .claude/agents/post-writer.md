@@ -1,6 +1,6 @@
 ---
 name: post-writer
-description: 수업 메모(notes/)를 읽고 그 주 기록 글 초안(index.md, draft true)과 네이버 요약본(naver.md)을 쓴다. 실명은 .private/roster.yaml의 가명(「<가명>」)으로 바꾼다. 브랜치·커밋·push·윤문은 하지 않는다. /draft-post 3단계(본문)에서 호출한다. 네이버 운영을 다시 하면 요약본도 맡는다.
+description: 수업 메모(notes/)를 읽고 그 주 기록 글(index.md, draft false)과 네이버 요약본(naver.md)을 쓴다. 실명은 .private/roster.yaml의 가명(「<가명>」)으로 바꾼다. 브랜치·커밋·push·윤문은 하지 않는다. /draft-post 3단계(본문)에서 호출한다. 네이버 운영을 다시 하면 요약본도 맡는다.
 tools: Read, Grep, Glob, Edit, Write, Bash
 model: opus
 ---
@@ -43,7 +43,7 @@ model: opus
 - **첫 섹션 제목**: 「## 이번 주 주제」라는 문구를 쓰지 않고, 메모에 적힌 그 주 주제를 그대로 제목으로 쓴다. (예: `## AI 시대, 나는 어떤 일을 하게 될까?`) 본문 첫 문장에서 같은 주제를 되풀이하지 않는다. 주제가 메모에 없으면 지어내지 말고 보고한다.
 - **front matter**
   - `title`은 아키타입이 만든 「N주차 수업 기록」 형식을 유지한다. 부제가 필요하면 `N주차 · <부제>`로 붙인다.
-  - `date`는 `YYYY-MM-DDT10:00:00+09:00`, `draft: true`
+  - `date`는 `YYYY-MM-DDT10:00:00+09:00`, `draft: false` (draft는 쓰지 않는다)
   - `teams`에는 참여한 팀 별칭만 남긴다. 쉰 팀은 front matter와 본문 섹션 모두에서 지운다.
   - `made`: 참여한 팀마다 그 주에 만든 것을 짧게 (예: `Doumy: "게임 DOUMY"`). 메모에 없으면 비우고 보고한다. 쉰 팀은 지운다. 홈 화면에 그대로 나오므로 학생 이름(가명 포함)·학교·장소를 넣지 않고 만든 것만 쓴다.
   - `summary` 한 줄, `tags`에 이번 주 주제 낱말 2~3개

@@ -6,7 +6,7 @@ allowed-tools: Read, Grep, Glob, Edit, Write, Skill, Agent, Bash(git status:*), 
 
 # /weekly-post — 주간 수업 기록 글쓰기
 
-수업 메모를 바탕으로 한 주 기록 글을 쓰고, 검토와 사람의 미리 보기 확인을 거쳐 `draft: false`로 PR을 한 번 연다. 머지하면 바로 발행된다.
+수업 메모를 바탕으로 한 주 기록 글을 쓰고, 검토와 사람의 로컬 미리 보기 확인을 거쳐 PR을 한 번 연다. draft는 쓰지 않는다. 머지하면 바로 발행된다.
 이 레포는 퍼블릭이다. 글, 커밋 메시지, PR 본문, 브랜치 이름 어디에도 학생 실명, 학교명, 반, 동네 이름을 쓰지 않는다.
 시작하기 전에 `CLAUDE.md`를 읽고 그 규칙을 따른다.
 
@@ -51,7 +51,7 @@ git switch -c post/<팀 별칭 소문자>-week-NN   # 예: post/wanted-week-02
 hugo new content posts/YYYY-MM-DD-week-NN
 ```
 
-- `content/posts/YYYY-MM-DD-week-NN/index.md`가 `draft: true`로 생긴다. 미리 보기를 확인받을 때까지 `true`로 두고, 확인받으면 5단계에서 `false`로 바꾼다. 번들 아키타입이면 같은 폴더에 `naver.md`도 함께 생긴다.
+- `content/posts/YYYY-MM-DD-week-NN/index.md`가 `draft: false`로 생긴다. draft는 쓰지 않으니 `true`로 바꾸지 않는다. 번들 아키타입이면 같은 폴더에 `naver.md`도 함께 생긴다.
 - front matter `date`는 수업 날짜(`YYYY-MM-DDT10:00:00+09:00` 꼴)로 고친다.
 
 ## 4. 초안부터 검토까지 — `/draft-post`
@@ -67,12 +67,12 @@ hugo new content posts/YYYY-MM-DD-week-NN
 사람에게 미리 보기 주소를 알려 주고 기다린다. (세션이 서버를 띄워도 된다)
 
 ```bash
-hugo server --buildDrafts
+hugo server
 # http://localhost:1313/future-ai-kids/posts/YYYY-MM-DD-week-NN/
 ```
 
 - 고칠 점이 나오면 고치고, `/draft-post` 9단계 끝의 기준대로 고친 범위만큼 다시 검토받는다. (문장 → `fact-checker`, 많이 고치면 윤문·`content-reviewer`까지, 사진·영상 → `privacy-reviewer`) 그 뒤 다시 미리 보기를 확인받는다.
-- 사람이 확인하면 front matter를 `draft: false`로 바꾸고 `hugo --gc --minify --printPathWarnings`가 경고 없이 끝나는지 본다. **초안 PR과 발행 PR을 따로 두지 않는다.** PR은 한 번만 열고, 머지하면 바로 발행된다.
+- 사람이 확인하면 `hugo --gc --minify --printPathWarnings`가 경고 없이 끝나는지 보고 6단계로 간다. PR은 한 번만 열고, 머지하면 바로 발행된다.
 
 ## 6. 커밋하고 PR 열기
 
@@ -114,7 +114,7 @@ git commit -m "<팀 별칭> NN주차 수업 기록"
 
 ## 7. 머지와 발행 확인
 
-1. **머지는 리뷰어 승인을 받은 뒤 사람이 한다.** (회사 규칙: 리뷰어 승인을 받은 PR로만 반영) 머지 방식은 「Create a merge commit」. `main`에 직접 push하지 않고, force push하지 않는다. 머지하면 `draft: false`인 글이 바로 발행된다.
+1. **머지는 리뷰어 승인을 받은 뒤 사람이 한다.** (회사 규칙: 리뷰어 승인을 받은 PR로만 반영) 머지 방식은 「Create a merge commit」. `main`에 직접 push하지 않고, force push하지 않는다. 머지하면 글이 바로 발행된다.
 2. PR을 연 뒤에 고칠 것이 생기면 **push하기 전에 `gh pr view <번호> --json state`로 PR이 아직 열려 있는지 본다.** 이미 머지됐으면 그 브랜치에 push해도 `main`에 반영되지 않는다. `main`에서 새 브랜치를 만들어 고친 커밋을 옮기고(`git cherry-pick`) 새 PR을 연다. push한 뒤에는 `gh pr view <번호> --json commits`로 커밋이 PR에 들어갔는지 확인하고 나서 사람에게 머지를 부탁한다.
 3. 머지된 뒤 `gh run list`로 배포가 성공했는지, 글 주소가 열리는지(HTTP 200) 확인해 알린다.
 

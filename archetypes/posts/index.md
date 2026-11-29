@@ -2,7 +2,7 @@
 ---
 title: "{{ replaceRE `.*week-0*([0-9]+)$` "${1}주차 수업 기록" .File.ContentBaseName }}"
 date: {{ .Date }}
-draft: true
+draft: false
 tags: []
 teams: [{{ range $i, $t := $teams }}{{ if $i }}, {{ end }}"{{ $t.name }}"{{ end }}]
 summary: ""
