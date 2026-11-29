@@ -1,6 +1,6 @@
 ---
 name: draft-post
-description: 수업 메모(notes/YYYY-MM-DD/)로 그 주 기록 글 초안(index.md, draft true)을 쓰고, 게임 영상·윤문·사실 검증·내용 검토·개인정보 검토까지 마친 뒤 사람에게 미리 보기로 보여 준다. 커밋·push·PR은 하지 않는다. /weekly-post 4단계에서 부르고, 「초안 써 줘」, 「이번 주 글 초안」, 「글 다시 써 줘」, /draft-post에도 쓴다.
+description: 수업 메모(notes/YYYY-MM-DD/)로 그 주 기록 글(index.md, draft false)을 쓰고, 게임 영상·윤문·사실 검증·내용 검토·개인정보 검토까지 마친 뒤 사람에게 미리 보기로 보여 준다. 커밋·push·PR은 하지 않는다. /weekly-post 4단계에서 부르고, 「초안 써 줘」, 「이번 주 글 초안」, 「글 다시 써 줘」, /draft-post에도 쓴다.
 argument-hint: "[수업 날짜 YYYY-MM-DD]"
 allowed-tools: Read, Grep, Glob, Edit, Write, Skill, Agent, Bash(git status:*), Bash(git diff:*), Bash(git log:*), Bash(git branch:*), Bash(hugo:*), Bash(ls:*), Bash(cp:*), Bash(mkdir:*), Bash(python3:*), Bash(./tools/privacy-check.sh:*), Bash(./tools/strip-metadata.sh:*), Bash(./tools/clip.sh:*), Bash(./tools/frames.sh:*), Bash(./tools/humanize-body.sh:*)
 ---
@@ -99,13 +99,13 @@ hugo --gc --minify --printPathWarnings --buildDrafts --destination "$(mktemp -d)
 
 다음을 한 번에 보여 준다. 실명은 쓰지 않는다.
 
-- **미리 보기**: `hugo server --buildDrafts` → `http://localhost:1313/future-ai-kids/posts/YYYY-MM-DD-week-NN/` (세션이 서버를 띄워도 된다)
+- **미리 보기**: `hugo server` → `http://localhost:1313/future-ai-kids/posts/YYYY-MM-DD-week-NN/` (세션이 서버를 띄워도 된다)
 - **파일 위치**: `index.md`와 쓴 미디어 파일
 - **본문**: 섹션마다 두세 줄 요약 (짧으면 전문)
 - **검증 결과**: fact-checker(고친 문장 전·후), content-reviewer(고친 것, 남은 권장 수정), privacy-reviewer, privacy-check, 빌드
 - **사람이 정할 것**: `class.md`가 없어 지은 첫 섹션 제목, 메모의 빈 칸, 메모에 없지만 사실일 수 있는 내용, 영상에 보이는 녹화용 값(닉네임 등), 뺀 내용
 - **홈 화면**: 홈의 팀 카드·주차별 기록판에 어떻게 보이는지(첫 `##` 제목, `made`, `summary`, 대표 사진)
-- **다음 단계**: 사람이 확인하면 `/weekly-post` 5단계대로 `draft: false`로 바꿔 커밋·PR을 한 번 연다. 머지하면 바로 발행된다.
+- **다음 단계**: 사람이 확인하면 `/weekly-post` 6단계대로 바로 커밋·PR을 한 번 연다. 머지하면 바로 발행된다.
 
 사람이 고칠 점을 말하면 고친 범위만큼 다시 거친다. 문장을 고치면 6단계, 많이 고치면 4·6·7단계, 사진·영상을 바꾸면 2·8단계.
 

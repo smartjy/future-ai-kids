@@ -1,4 +1,4 @@
-# future-ai-kids — Claude Code 작업 규칙
+# future-ai-kids — 작업 규칙
 
 학생들과 매주 진행하는 AI 수업 기록 블로그다. 전체 계획은 `PLAN.md`를 따른다.
 
@@ -43,24 +43,18 @@
   - `real`에도 성+이름 전체를 넣는다. `tools/commit-guard.sh`는 `real` 값도 금지어로 쓰므로, 한 글자 이름만 넣으면 그 글자가 들어간 낱말까지 모두 걸려 커밋이 막힌다. 성을 모르면 사람에게 묻는다.
   - 가명이 흔한 낱말과 같으면(예: 「하늘」) 글에서는 「하늘이」, 「하늘은」처럼 이름인 게 드러나게 쓴다.
   - 팀 페이지(`/teams/`)는 `data/teams.yaml`의 `leader`·`members`를 보여 준다. 새 학생이나 리더가 바뀌면 여기에도 가명으로 고친다. 실명은 넣지 않는다.
-- 새 글은 `hugo new content posts/YYYY-MM-DD-week-NN`(끝에 `/index.md`를 붙이지 않는다)로 만들고 `draft: true`로 시작한다. 사람이 미리 보기로 확인하면 `draft: false`로 바꿔 커밋하고 PR은 한 번만 연다. (초안 PR과 발행 PR을 따로 두지 않는다) 글 폴더에 `index.md`와 `naver.md`가 함께 생긴다. `/index.md`까지 쓰면 번들 아키타입이 적용되지 않아 제목이 틀리고 `naver.md`도 생기지 않는다.
+- 새 글은 `hugo new content posts/YYYY-MM-DD-week-NN`(끝에 `/index.md`를 붙이지 않는다)로 만든다. draft는 쓰지 않는다. 글은 처음부터 `draft: false`다. (아키타입 기본값) 사람이 로컬 미리 보기로 확인하면 바로 커밋하고 PR을 한 번 연다. 글 폴더에 `index.md`와 `naver.md`가 함께 생긴다. `/index.md`까지 쓰면 번들 아키타입이 적용되지 않아 제목이 틀리고 `naver.md`도 생기지 않는다.
 
 ## 네이버 블로그 요약본
 > **지금은 중단.** 네이버 블로그는 운영하지 않는다. 사람이 다시 운영하자고 하기 전까지 `naver.md`를 쓰거나 고치지 않고, 네이버 관련 단계는 모두 건너뛴다. (`hugo new`가 만드는 빈 `naver.md`는 그대로 둔다)
-
-- 글 폴더의 `naver.md`가 네이버 블로그용 요약본이다. 글 폴더(페이지 번들) 안의 리소스라 사이트에 따로 게시되지 않는다. PR check가 빌드 결과에 요약본이 없는지 확인한다. (`ignoreFiles`로 빼면 `hugo new content`가 오류로 끝나서 쓰지 않는다)
-- 네이버에는 전문을 복사하지 않는다. 유사 문서로 판단되면 노출이 줄어든다. 제목(GitHub 글과 같게), 핵심 3~4줄, 팀마다 「학생들의 한마디」 1개(메모에 있을 때만), 대표 이미지 1장 위치만 담는다.
-- 마지막 줄은 `전체 기록 보기 → https://smartjy.github.io/future-ai-kids/posts/<slug>/`로 둔다. 링크는 바꾸지 않는다.
-- GitHub에 먼저 발행한 뒤 네이버에 올린다. (링크가 살아 있어야 한다)
-- 이미지는 네이버 에디터에서 직접 업로드한다. `naver.md`에는 `[대표 이미지: 파일명 — 네이버 에디터에서 직접 업로드]` 표시만 남긴다.
-- `naver.md`도 작성 직후와 네이버 업로드 직전에 `/humanize-korean`을 실행한다.
+- 다시 운영할 때의 세부 규칙(요약본 형식, 링크, 이미지, 발행 순서)은 `.claude/skills/draft-post/naver.md`에 있다.
 
 ## 주간 글쓰기 (/weekly-post)
 - 매주 글은 `/weekly-post [YYYY-MM-DD]`로 쓴다. 브랜치·PR·발행은 `.claude/commands/weekly-post.md`, 글을 쓰고 검토하는 단계는 `.claude/skills/draft-post/SKILL.md`, 게임 녹화는 `.claude/skills/record-game/SKILL.md`에 있다.
-- 흐름: 날짜·참여 팀·메모 확인 → `main`에서 `post/<팀 별칭 소문자>-week-NN` 브랜치(예: `post/wanted-week-02`) → `hugo new content` → `/draft-post`(사진·영상 — 없으면 `/record-game`으로 녹화 → `post-writer` 초안 → `/humanize-korean`(`tools/humanize-body.sh`) → `tools/privacy-check.sh` → `fact-checker` → `content-reviewer` → `privacy-reviewer`) → 사람 미리 보기 → `draft: false` → `/security-audit` → push·PR 한 번 → 사람이 머지 → 발행 확인
+- 브랜치는 `main`에서 `post/<팀 별칭 소문자>-week-NN`(예: `post/wanted-week-02`)으로 만든다.
 - 메모는 `notes/YYYY-MM-DD/` 폴더에 `class.md`(공통: 강의 주제, 수업 흐름, 다음 주 예고)와 팀마다 `<team-id>.md`(예: `team1.md`)로 둔다. 쉰 팀은 파일을 만들지 않는다. 미디어 원본은 `notes/YYYY-MM-DD/media/`에 두고 파일 이름 앞에 팀 id(공통이면 `class-`)를 붙인다. 메모 예시는 `notes.example/2026-10-24/`에 있다.
 - 실명과 가명의 대응은 `.private/roster.yaml`에만 둔다. 다른 파일(글, 주석, scratchpad, 커밋 메시지, PR 본문)에는 남기지 않는다.
-- 윤문과 `fact-checker`·`content-reviewer`·`privacy-reviewer`를 거친 뒤 사람이 `hugo server --buildDrafts`로 미리 보기를 확인한다. 확인하면 `draft: false`로 바꿔 PR을 열고, 사람이 머지하면 바로 발행된다. 미리 보기 뒤 고친 곳이 있으면 고친 범위만큼 다시 검토받는다.
+- 윤문과 `fact-checker`·`content-reviewer`·`privacy-reviewer`를 거친 뒤 사람이 로컬에서 `hugo server`로 미리 보기를 확인한다. 확인하면 바로 PR을 열고, 사람이 머지하면 바로 발행된다. 미리 보기 뒤 고친 곳이 있으면 고친 범위만큼 다시 검토받는다.
 
 ## 문체 다듬기 (humanize-korean)
 - 초안 작성 직후에 `/humanize-korean`을 실행해 AI 티를 없앤다. 미리 보기 뒤 문장을 많이 고쳤으면 다시 실행한다. 네이버 요약본도 같다.
@@ -85,4 +79,4 @@
 
 ## 빌드 확인
 - `hugo --gc --minify --printPathWarnings`가 경고 없이 끝나야 한다.
-- 초안 확인: `hugo server --buildDrafts`
+- 미리 보기: `hugo server`

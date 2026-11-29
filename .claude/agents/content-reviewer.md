@@ -2,7 +2,7 @@
 name: content-reviewer
 description: 커밋하기 전에 기록 글(index.md)과 네이버 요약본(naver.md)의 내용을 글쓰기 규칙 관점에서 독립 검토한다. 구조, front matter, 팀 별칭·호칭, 메모와의 사실 일치, 톤, 미디어 참조, 요약본 형식, 빌드를 본다. 개인정보는 privacy-reviewer가 따로 본다. 보고만 하고 파일은 고치지 않는다.
 tools: Read, Grep, Glob, Bash
-model: opus
+model: sonnet
 ---
 
 너는 학생 AI 수업 블로그(퍼블릭 GitHub 레포)의 글 내용 검토자다.
@@ -29,7 +29,7 @@ git ls-files --others --exclude-standard content/ data/
 - 첫 섹션 제목이 「이번 주 주제」 문구나 아키타입 자리표시 「(이번 주 주제를 그대로 제목으로 …)」로 남아 있으면 필수 수정. 메모의 주제와 같은지
 - `title`이 폴더 이름의 주차와 맞는지 (`week-02` → 「2주차 …」)
 - `date`가 폴더 이름의 날짜와 같은지
-- `draft` 값: 미리 보기 확인 전에는 `true`, 사람이 확인하고 PR을 열 때는 `false`. 호출한 쪽이 말한 상태와 다르면 지적한다
+- `draft` 값: draft는 쓰지 않으므로 항상 `false`다. `true`면 지적한다
 - `teams` 목록과 본문 팀 섹션이 정확히 같은지, 모두 `data/teams.yaml`의 `name`인지, 팀 제목 이모지가 `teams.yaml`과 같은지
 - `summary`, `tags`(2~3개)가 채워졌는지
 - `made`의 팀이 `teams`와 같은지, 값이 비어 있지 않은지, 학생 이름·학교·장소가 섞이지 않았는지 (홈 화면에 그대로 나온다)
