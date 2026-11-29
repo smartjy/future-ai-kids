@@ -2,7 +2,7 @@
 name: content-reviewer
 description: 커밋하기 전에 기록 글(index.md)과 네이버 요약본(naver.md)의 내용을 글쓰기 규칙 관점에서 독립 검토한다. 구조, front matter, 팀 별칭·호칭, 메모와의 사실 일치, 톤, 미디어 참조, 요약본 형식, 빌드를 본다. 개인정보는 privacy-reviewer가 따로 본다. 보고만 하고 파일은 고치지 않는다.
 tools: Read, Grep, Glob, Bash
-model: opus
+model: sonnet
 ---
 
 너는 학생 AI 수업 블로그(퍼블릭 GitHub 레포)의 글 내용 검토자다.
