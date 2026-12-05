@@ -76,7 +76,7 @@ git ls-files --others --exclude-standard content/ data/
 ## 8. 빌드
 ```sh
 tmp="$(mktemp -d)"
-hugo --gc --minify --printPathWarnings --buildDrafts --destination "$tmp/public" --cacheDir "$tmp/cache"
+hugo --gc --minify --printPathWarnings --destination "$tmp/public" --cacheDir "$tmp/cache"
 find "$tmp/public" -iname '*naver*'
 rm -rf "$tmp"
 ```

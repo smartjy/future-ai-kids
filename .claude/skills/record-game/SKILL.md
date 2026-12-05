@@ -2,7 +2,7 @@
 name: record-game
 description: 학생 팀이 AI 앱에서 만든 게임(아티팩트)을 로컬 사본으로 실행해 자동 조작으로 화면을 녹화하고, 글에 넣을 클립·대표 이미지·클립 프레임까지 만든다. 그 주 게임 화면 녹화가 notes/에 없을 때 /draft-post가 부른다. 「게임 영상 녹화해 줘」, 「게임 영상 추가해 줘」, /record-game에 사용한다.
 argument-hint: "<수업 날짜 YYYY-MM-DD> <team-id> [아티팩트 URL]"
-allowed-tools: Read, Grep, Glob, Edit, Write, Artifact, Bash(ls:*), Bash(cp:*), Bash(mkdir:*), Bash(node:*), Bash(ffmpeg:*), Bash(ffprobe:*), Bash(python3:*), Bash(./tools/clip.sh:*), Bash(./tools/frames.sh:*), Bash(./tools/strip-metadata.sh:*), Bash(./tools/privacy-check.sh:*)
+allowed-tools: Read, Grep, Glob, Edit, Write, mcp__claude-artifacts__list_artifacts, mcp__claude-artifacts__read_artifact, Bash(ls:*), Bash(cp:*), Bash(mkdir:*), Bash(node:*), Bash(ffmpeg:*), Bash(ffprobe:*), Bash(python3:*), Bash(./tools/clip.sh:*), Bash(./tools/frames.sh:*), Bash(./tools/strip-metadata.sh:*), Bash(./tools/privacy-check.sh:*)
 ---
 
 # /record-game — 게임 화면 녹화
@@ -15,8 +15,8 @@ allowed-tools: Read, Grep, Glob, Edit, Write, Artifact, Bash(ls:*), Bash(cp:*), 
 
 ## 1. 게임 받기
 
-1. 사람에게 그 주 수업이 끝난 시점의 최신 게임 링크(아티팩트 URL)나 HTML 파일을 받는다. 링크를 모르면 `Artifact` 도구 `list`로 최근 수정된 아티팩트를 보여 주고 어느 것인지 확인받는다.
-2. `Artifact` 도구 `read`로 받아 저장된 HTML을 `_workspace/game/<team-id>/index.html`로 복사한다. (같은 팀의 다른 게임이면 `<team-id>-<짧은 이름>/`)
+1. 사람에게 그 주 수업이 끝난 시점의 최신 게임 링크(아티팩트 URL)나 HTML 파일을 받는다. 링크를 모르면 아티팩트 도구 `list_artifacts`로 최근 수정된 아티팩트를 보여 주고 어느 것인지 확인받는다.
+2. 아티팩트 도구 `read_artifact`로 HTML을 받아 `_workspace/game/<team-id>/index.html`에 저장한다. 문서가 커서 나뉘어 오면(`next_offset`) 끝까지 읽어 이어 붙인다. (같은 팀의 다른 게임이면 `<team-id>-<짧은 이름>/`)
 3. 게임 파일을 훑어 다음을 확인하고 팀 메모에 적을 준비를 한다.
    - 외부에서 불러오는 것: `<script src>`, 폰트. **게임이 원래 불러오는 CDN 라이브러리·웹 폰트 말고는 외부 네트워크를 쓰지 않는다.**
    - 내장 이미지(`data:image`, png·jpg 참조) 여부. 사진이 들어 있으면 얼굴·이름표가 없는지 먼저 보고, 있으면 멈추고 사람에게 알린다.

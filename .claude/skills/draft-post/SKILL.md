@@ -29,7 +29,7 @@ allowed-tools: Read, Grep, Glob, Edit, Write, Skill, Agent, Bash(git status:*), 
 참여 팀마다 게임 영상을 넣는다. 사람이 그 주에 영상이 없다고 확인한 팀만 건너뛴다. 원본은 `notes/YYYY-MM-DD/media/`에만 둔다.
 
 - **게임 영상**: 팀마다 `media/<team-id>-game.*`(mp4/webm/mov)가 있는지 직접 본다.
-  - 없으면 `/record-game`으로 AI 앱의 게임을 녹화한다. 녹화도 못 하면 「<팀 별칭>의 게임 화면 녹화가 없어요. 넣어 주실 수 있나요?」라고 구체적으로 묻는다. 녹음 앱의 소리 파일은 영상이 아니다.
+  - 없으면 세션이 `/record-game`으로 AI 앱의 게임을 녹화한다. 사람에게는 녹화를 부탁하지 않고 게임 링크(아티팩트 URL)만 받는다. 녹화가 안 되면(게임을 못 받음, 녹화 도구 없음) 까닭을 알리고 영상 없이 쓸지 묻는다. 녹음 앱의 소리 파일은 영상이 아니다.
   - 녹화본이 있으면 `/record-game` 4~5단계대로 클립·대표 이미지를 만들고 **클립 프레임**을 뽑는다. (`./tools/frames.sh <클립.mp4> _workspace/frames/<team-id>-clip 1`)
   - 영상 설명·`alt`·사실 검증은 원본 녹화가 아니라 클립 프레임으로 한다.
 - **사진**: 쓸 사진만 글 폴더에 복사하고 `./tools/strip-metadata.sh <글 폴더>`를 돌린다. 복사하기 전에 사진을 직접 열어 얼굴, 이름표, 교복·학교 로고, 화면 속 계정명·알림, 유리·모니터 반사가 없는지 본다. 있으면 쓰지 않는다.
@@ -67,7 +67,7 @@ allowed-tools: Read, Grep, Glob, Edit, Write, Skill, Agent, Bash(git status:*), 
 
 ```sh
 ./tools/privacy-check.sh content/posts/YYYY-MM-DD-week-NN
-hugo --gc --minify --printPathWarnings --buildDrafts --destination "$(mktemp -d)"
+hugo --gc --minify --printPathWarnings --destination "$(mktemp -d)"
 ```
 
 실패하면 고치고 다시 돌린다. GPS·크기·오디오 실패는 고치지 말고 사람에게 알린다. 고칠 때마다 다시 돌린다.
