@@ -17,11 +17,24 @@ description: 수업이 끝나고 1시간 뒤 예약 작업이 부른다. ai-clas
 
 > 오늘 수업에서 바꾼 것을 정리해서 「수업 정리 <팀 별칭> <YYYY-MM-DD>」라는 제목의 아티팩트로 만들어 줘. 오늘 만든 게임 아티팩트 제목도 맨 위에 적어 줘. 학생별로 누가 무엇을 했는지 알면 그것도 적어 줘.
 
+## 실행할 컴퓨터 준비 (한 번)
+
+예약 작업은 그 컴퓨터의 Claude 앱이 켜져 있고 잠자지 않을 때만 돈다. 상시 켜 두는 컴퓨터(맥미니) 한 대에서만 예약 작업을 켠다. 두 대에서 켜면 같은 수업을 두 번 처리한다.
+
+- 같은 상위 폴더에 `future-ai-kids`와 `ai-class`를 나란히 클론하고, `future-ai-kids`에서 `git config core.hooksPath .githooks`를 켠다. `ai-class`는 `git pull`로 최신 일정을 받는다.
+- `.private/names.txt`와 `.private/roster.yaml`은 git에 없으니 기존 컴퓨터에서 AirDrop이나 USB로 옮긴다. 클라우드 드라이브, 메신저, git에는 올리지 않는다.
+- `.claude/skills/security-audit/`도 git에 없으니(`.gitignore`) 기존 컴퓨터에서 복사한다.
+- `brew install hugo ffmpeg exiftool gh node`, Google Chrome(녹화가 `channel: 'chrome'`을 쓴다), `gh auth login`(이 레포에 push할 수 있는 계정)
+- `_workspace/rec/`에 `npm install playwright-core`. (`_workspace/`는 git에 없다)
+- Claude 앱은 같은 계정으로 로그인하고(아티팩트가 계정에 묶여 있다), 플러그인 `humanize-korean`을 켠다.
+- 앱에서 예약 작업을 만든다. 폴더는 메인 작업 폴더, 모드는 Auto, 일정은 토·일 15·17·19시(`0 15,17,19 * * 0,6`), 지시는 「/auto-preview를 인자 없이 실행」이다.
+- 준비가 끝나면 그 컴퓨터 세션에서 「/auto-preview 2026-12-06 Doumy」처럼 이미 발행한 수업으로 시험해 1단계 「이미 한 수업」 판정이 맞는지 본다.
+
 ## 1. 대상 수업 찾기
 
 - 날짜와 시각은 한국 시간이다. 팀은 `data/teams.yaml`의 `active: true`인 팀이고, ai-class 폴더 이름은 팀 별칭 소문자다. (예: Doumy → `doumy`)
-- 수업 시각은 `/Users/junyoung/smartjy/ai-class/teams/<별칭 소문자>/<오늘>.md` 첫 줄에서 읽는다. (꼴: `# Doumy 9회차 (2026-12-06 일 16:00~18:00)`)
-- 그 파일이 없으면 `/Users/junyoung/smartjy/ai-class/settlement/index.html`의 `TEAMS`(`name`, `dayName`, `time`)와 `TIME_CHANGES`(오늘 날짜 키)로 정한다. ai-class는 읽기만 하고 고치지 않는다.
+- 수업 시각은 `../ai-class/teams/<별칭 소문자>/<오늘>.md`(메인 작업 폴더 옆 ai-class 클론) 첫 줄에서 읽는다. (꼴: `# Doumy 9회차 (2026-12-06 일 16:00~18:00)`)
+- 그 파일이 없으면 `../ai-class/settlement/index.html`의 `TEAMS`(`name`, `dayName`, `time`)와 `TIME_CHANGES`(오늘 날짜 키)로 정한다. ai-class는 읽기만 하고 고치지 않는다.
 - 대상은 끝난 시각에서 1시간이 지났고 12시간이 지나지 않은 수업이다.
 - 이미 한 수업은 건너뛴다. 아래 중 하나라도 있으면 이미 한 것이다.
   - `origin/main`에 그 날짜 글 폴더가 있고 front matter `teams`에 그 팀이 들어 있다.
@@ -32,7 +45,7 @@ description: 수업이 끝나고 1시간 뒤 예약 작업이 부른다. ai-clas
 
 ## 2. 작업 폴더 확인
 
-- 메인 작업 폴더 `/Users/junyoung/smartjy/future-ai-kids`에서 한다. (`tools/privacy-check.sh`의 금지어 검사가 `.private/`를 써야 한다)
+- 이 레포를 클론한 메인 작업 폴더(worktree가 아닌 곳)에서 한다. (`tools/privacy-check.sh`의 금지어 검사가 `.private/`를 써야 한다)
 - `main` 브랜치이고, 추적하지 않는 `AGENTS.md`·`.claude/launch.json` 말고는 바뀐 파일이 없어야 한다. 아니면 사람이 다른 작업 중이니 「멈춰야 할 때」대로 멈춘다.
 - `git pull --ff-only`로 최신으로 맞춘다.
 
