@@ -1,11 +1,11 @@
 ---
 name: auto-preview
-description: 수업이 끝나고 1시간 뒤 예약 작업이 부른다. ai-class 일정에서 끝난 수업을 찾고, AI 앱의 「수업 정리 <팀 별칭> <YYYY-MM-DD>」 아티팩트로 메모를 만든 뒤 /weekly-post 과정(게임 녹화·초안·윤문·검토·PR)을 사람 없이 돌린다. 끝나면 미리 보기를 띄우고 알린다. 「자동 미리 보기 다시 해」, /auto-preview에도 쓴다.
+description: 수업이 끝나고 30분 뒤 예약 작업이 부른다. ai-class 일정에서 끝난 수업을 찾고, AI 앱의 「수업 정리 <팀 별칭> <YYYY-MM-DD>」 아티팩트로 메모를 만든 뒤 /weekly-post 과정(게임 녹화·초안·윤문·검토·PR)을 사람 없이 돌린다. 끝나면 미리 보기를 띄우고 알린다. 「자동 미리 보기 다시 해」, /auto-preview에도 쓴다.
 ---
 
 # /auto-preview — 수업 뒤 자동 미리 보기
 
-수업이 끝나고 1시간 뒤, 그 수업의 기록 글을 PR까지 만들어 두고 사람에게 미리 보기를 보여 준다. 사람은 미리 보기를 보고 고칠 점을 이 세션에 말하거나 PR을 머지한다.
+수업이 끝나고 30분 뒤, 그 수업의 기록 글을 PR까지 만들어 두고 사람에게 미리 보기를 보여 준다. 사람은 미리 보기를 보고 고칠 점을 이 세션에 말하거나 PR을 머지한다.
 사람이 지켜보지 않는 상태에서 돈다. `AskUserQuestion`으로 묻지 않는다. 사람이 정해야 하는 일이 생기면 아래 「멈춰야 할 때」대로 멈추고 알린다.
 시작하기 전에 `CLAUDE.md`, `.claude/commands/weekly-post.md`, `.claude/skills/draft-post/SKILL.md`, `.claude/skills/record-game/SKILL.md`를 읽고 따른다. 이 레포는 퍼블릭이다.
 
@@ -27,7 +27,7 @@ description: 수업이 끝나고 1시간 뒤 예약 작업이 부른다. ai-clas
 - `brew install hugo ffmpeg exiftool gh node`, Google Chrome(녹화가 `channel: 'chrome'`을 쓴다), `gh auth login`(이 레포에 push할 수 있는 계정)
 - `_workspace/rec/`에 `npm install playwright-core`. (`_workspace/`는 git에 없다)
 - Claude 앱은 같은 계정으로 로그인하고(아티팩트가 계정에 묶여 있다), 플러그인 `humanize-korean`을 켠다.
-- 앱에서 예약 작업을 만든다. 폴더는 메인 작업 폴더, 모드는 Auto, 일정은 토·일 15·17·19시(`0 15,17,19 * * 0,6`), 지시는 「/auto-preview를 인자 없이 실행」이다.
+- 앱에서 예약 작업을 만든다. 폴더는 메인 작업 폴더, 모드는 Auto, 일정은 토·일 14:00~20:30 매시 0분·30분(`0,30 14-20 * * 0,6`), 지시는 「/auto-preview를 인자 없이 실행」이다.
 - 준비가 끝나면 그 컴퓨터 세션에서 「/auto-preview 2026-12-06 Doumy」처럼 이미 발행한 수업으로 시험해 1단계 「이미 한 수업」 판정이 맞는지 본다.
 
 ## 1. 대상 수업 찾기
@@ -35,7 +35,7 @@ description: 수업이 끝나고 1시간 뒤 예약 작업이 부른다. ai-clas
 - 날짜와 시각은 한국 시간이다. 팀은 `data/teams.yaml`의 `active: true`인 팀이고, ai-class 폴더 이름은 팀 별칭 소문자다. (예: Doumy → `doumy`)
 - 수업 시각은 `../ai-class/teams/<별칭 소문자>/<오늘>.md`(메인 작업 폴더 옆 ai-class 클론) 첫 줄에서 읽는다. (꼴: `# Doumy 9회차 (2026-12-06 일 16:00~18:00)`)
 - 그 파일이 없으면 `../ai-class/settlement/index.html`의 `TEAMS`(`name`, `dayName`, `time`)와 `TIME_CHANGES`(오늘 날짜 키)로 정한다. ai-class는 읽기만 하고 고치지 않는다.
-- 대상은 끝난 시각에서 1시간이 지났고 12시간이 지나지 않은 수업이다.
+- 대상은 끝난 시각에서 30분이 지났고 12시간이 지나지 않은 수업이다.
 - 이미 한 수업은 건너뛴다. 아래 중 하나라도 있으면 이미 한 것이다.
   - `origin/main`에 그 날짜 글 폴더가 있고 front matter `teams`에 그 팀이 들어 있다.
   - 원격에 그 팀의 `post/<별칭 소문자>-week-NN` 브랜치가 있다. (`git ls-remote --heads origin 'post/<별칭 소문자>-week-*'`로 보고, 그 날짜 글이 들어 있는지 확인한다)
