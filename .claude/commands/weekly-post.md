@@ -1,12 +1,12 @@
 ---
-description: 수업 메모로 이번 주 기록 글을 쓰고(/draft-post), 미리 보기 확인 뒤 draft false로 PR을 한 번 열고, 머지 뒤 발행을 확인한다
+description: 수업 메모로 이번 주 기록 글을 쓰고(/draft-post), 검토를 통과하면 draft false로 PR을 열어 미리 보기와 함께 보여 주고, 머지 뒤 발행을 확인한다
 argument-hint: "[수업 날짜 YYYY-MM-DD]"
 allowed-tools: Read, Grep, Glob, Edit, Write, Skill, Agent, Bash(git status:*), Bash(git diff:*), Bash(git log:*), Bash(git branch:*), Bash(git switch:*), Bash(git checkout:*), Bash(git fetch:*), Bash(git pull:*), Bash(git add:*), Bash(git commit:*), Bash(git push:*), Bash(gh pr create:*), Bash(gh pr view:*), Bash(hugo:*), Bash(ls:*), Bash(cp:*), Bash(mkdir:*), Bash(file:*), Bash(ffprobe:*), Bash(./tools/privacy-check.sh:*), Bash(./tools/strip-metadata.sh:*), Bash(./tools/clip.sh:*), Bash(./tools/frames.sh:*), Bash(./tools/humanize-body.sh:*), Bash(gh run list:*)
 ---
 
 # /weekly-post — 주간 수업 기록 글쓰기
 
-수업 메모를 바탕으로 한 주 기록 글을 쓰고, 검토와 사람의 로컬 미리 보기 확인을 거쳐 PR을 한 번 연다. draft는 쓰지 않는다. 머지하면 바로 발행된다.
+수업 메모를 바탕으로 한 주 기록 글을 쓰고, 검토를 거쳐 PR을 한 번 열고, 사람에게 로컬 미리 보기를 보여 준다. 사람은 고칠 점을 말하거나 머지한다. draft는 쓰지 않는다. 머지하면 바로 발행된다.
 이 레포는 퍼블릭이다. 글, 커밋 메시지, PR 본문, 브랜치 이름 어디에도 학생 실명, 학교명, 반, 동네 이름을 쓰지 않는다.
 시작하기 전에 `CLAUDE.md`를 읽고 그 규칙을 따른다.
 
@@ -60,21 +60,9 @@ hugo new content posts/YYYY-MM-DD-week-NN
 
 - 사진·영상(게임 영상이 없으면 `/record-game`으로 녹화), `post-writer` 초안, `/humanize-korean` 윤문(`tools/humanize-body.sh`), `tools/privacy-check.sh`, `fact-checker`, `content-reviewer`, `privacy-reviewer`를 차례로 거친다.
 - 네이버 요약본(`naver.md`)은 지금 중단 상태라 건너뛴다. 다시 운영하면 `post-writer`에 작업 `요약본`을 맡기고 `CLAUDE.md` 「네이버 블로그 요약본」 규칙을 따른다.
-- `/draft-post`가 사람에게 미리 보기를 보여 주면 5단계로 간다.
+- `/draft-post`가 검토를 마치면 5단계로 간다.
 
-## 5. 사람의 미리 보기 확인
-
-사람에게 미리 보기 주소를 알려 주고 기다린다. (세션이 서버를 띄워도 된다)
-
-```bash
-hugo server
-# http://localhost:1313/future-ai-kids/posts/YYYY-MM-DD-week-NN/
-```
-
-- 고칠 점이 나오면 고치고, `/draft-post` 9단계 끝의 기준대로 고친 범위만큼 다시 검토받는다. (문장 → `fact-checker`, 많이 고치면 윤문·`content-reviewer`까지, 사진·영상 → `privacy-reviewer`) 그 뒤 다시 미리 보기를 확인받는다.
-- 사람이 확인하면 `hugo --gc --minify --printPathWarnings`가 경고 없이 끝나는지 보고 6단계로 간다. PR은 한 번만 열고, 머지하면 바로 발행된다.
-
-## 6. 커밋하고 PR 열기
+## 5. 커밋하고 PR 열기
 
 ```bash
 git add content/posts/YYYY-MM-DD-week-NN
@@ -84,7 +72,7 @@ git commit -m "<팀 별칭> NN주차 수업 기록"
 
 - 커밋 메시지는 한국어로, 실명 없이 쓴다.
 - push하기 전에 `/security-audit`를 가이드 모드로 실행해 이 브랜치의 변경(`main` 대비)을 보안 관점에서 검토받는다. 파일은 만들지 않는다. 취약점이 나오면 고치고 커밋한 뒤 다시 실행한다. 결과는 PR 본문 「검증」에 적는다.
-- 미리 보기를 확인한 사람이 올리라고 했으면 push하고 PR을 연다:
+- `/draft-post` 검토(`fact-checker`·`content-reviewer`·`privacy-reviewer`)를 모두 통과하고 `hugo --gc --minify --printPathWarnings`가 경고 없이 끝나면, 사람 확인을 기다리지 않고 push하고 PR을 연다. PR은 글마다 한 번만 연다:
   ```bash
   git push -u origin post/<팀 별칭 소문자>-week-NN
   gh pr create --base main --head post/<팀 별칭 소문자>-week-NN --title "<팀 별칭> NN주차 수업 기록" --body-file <본문>
@@ -111,6 +99,18 @@ git commit -m "<팀 별칭> NN주차 수업 기록"
   - `content/posts/YYYY-MM-DD-week-NN/naver.md`
   ```
 - 개인정보 처리 내역에는 **바꾼 개수와 방식만** 쓰고 실명은 절대 쓰지 않는다.
+
+## 6. 미리 보기 보여 주고 고치기
+
+PR 주소와 미리 보기 주소를 함께 알려 주고 기다린다. 사람은 미리 보기를 보고 고칠 점을 말하거나 PR을 머지한다. (세션이 서버를 띄워도 된다)
+
+```bash
+hugo server
+# http://localhost:1313/future-ai-kids/posts/YYYY-MM-DD-week-NN/
+```
+
+- 고칠 점이 나오면 같은 브랜치에서 고치고, `/draft-post` 9단계 끝의 기준대로 고친 범위만큼 다시 검토받는다. (문장 → `fact-checker`, 많이 고치면 윤문·`content-reviewer`까지, 사진·영상 → `privacy-reviewer`) 커밋한 뒤 7단계 2번대로 PR이 아직 열려 있는지 보고 push한다. 그 뒤 다시 미리 보기를 보여 준다.
+- 고친 커밋도 push하기 전에 `/security-audit` 가이드 모드를 다시 돌린다.
 
 ## 7. 머지와 발행 확인
 
