@@ -55,7 +55,7 @@
 - 메모는 `notes/YYYY-MM-DD/` 폴더에 `class.md`(공통: 강의 주제, 수업 흐름, 다음 주 예고)와 팀마다 `<team-id>.md`(예: `team1.md`)로 둔다. 쉰 팀은 파일을 만들지 않는다. 미디어 원본은 `notes/YYYY-MM-DD/media/`에 두고 파일 이름 앞에 팀 id(공통이면 `class-`)를 붙인다. 메모 예시는 `notes.example/2026-10-24/`에 있다.
 - 실명과 가명의 대응은 `.private/roster.yaml`에만 둔다. 다른 파일(글, 주석, scratchpad, 커밋 메시지, PR 본문)에는 남기지 않는다.
 - 윤문과 `fact-checker`·`content-reviewer`·`privacy-reviewer`를 거치면 바로 PR을 열고, 사람에게 로컬 `hugo server` 미리 보기를 PR 주소와 함께 보여 준다. 사람이 고칠 점을 말하면 같은 PR 브랜치에 고쳐 올리고(고친 범위만큼 다시 검토), 괜찮으면 사람이 머지해 바로 발행된다.
-- 수업이 끝나고 30분 뒤에는 예약 작업이 `/auto-preview`로 이 과정을 자동으로 돌려 PR과 미리 보기를 만들어 둔다. 수업 정리는 AI 앱에서 만든 「수업 정리 <팀 별칭> <YYYY-MM-DD>」 아티팩트에서 가져온다. 자세한 순서는 `.claude/skills/auto-preview/SKILL.md`에 있다.
+- 토·일 저녁 8시에 예약 작업이 `/auto-preview`로 지난 7일 안에 끝났고 아직 글이 없는 수업마다 이 과정을 자동으로 돌려 PR과 미리 보기를 만들어 둔다. 사람이 보고 머지하면 발행된다. 수업 일정은 돌 때마다 `tools/ended-classes.sh`가 ai-class를 pull해 날짜 파일에서 읽으므로, 일정이 달·주마다 바뀌어도 ai-class에 날짜 파일만 올리면 된다. 수업 정리는 AI 앱에서 만든 「수업 정리 <팀 별칭> <YYYY-MM-DD>」 아티팩트에서 가져온다. 자세한 순서는 `.claude/skills/auto-preview/SKILL.md`에 있다.
 
 ## 문체 다듬기 (humanize-korean)
 - 초안 작성 직후에 `/humanize-korean`을 실행해 AI 티를 없앤다. 미리 보기 뒤 문장을 많이 고쳤으면 다시 실행한다. 네이버 요약본도 같다.
