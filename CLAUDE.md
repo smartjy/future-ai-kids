@@ -57,6 +57,9 @@
 - 윤문과 `fact-checker`·`content-reviewer`·`privacy-reviewer`를 거치면 바로 PR을 열고, 사람에게 로컬 `hugo server` 미리 보기를 PR 주소와 함께 보여 준다. 사람이 고칠 점을 말하면 같은 PR 브랜치에 고쳐 올리고(고친 범위만큼 다시 검토), 괜찮으면 사람이 머지해 바로 발행된다.
 - 토·일 저녁 8시에 예약 작업이 `/auto-preview`로 지난 7일 안에 끝났고 아직 글이 없는 수업마다 이 과정을 자동으로 돌려 PR과 미리 보기를 만들어 둔다. 사람이 보고 머지하면 발행된다. 수업 일정은 돌 때마다 `tools/ended-classes.sh`가 ai-class를 pull해 날짜 파일에서 읽으므로, 일정이 달·주마다 바뀌어도 ai-class에 날짜 파일만 올리면 된다. 수업 정리는 AI 앱에서 만든 「수업 정리 <팀 별칭> <YYYY-MM-DD>」 아티팩트에서 가져온다. 자세한 순서는 `.claude/skills/auto-preview/SKILL.md`에 있다.
 
+## 월간 AI 프로그램 일정 (/monthly-programs)
+- 매달 첫 월요일에 예약 작업이 `/monthly-programs`로 초·중·고 AI 캠프·교육·대회 일정을 확인해 `data/events.yaml`(달력)을 PR로 고치고 학생·부모 안내문을 만든다. 순서는 `.claude/skills/monthly-programs/SKILL.md`에 있다.
+
 ## 문체 다듬기 (humanize-korean)
 - 초안 작성 직후에 `/humanize-korean`을 실행해 AI 티를 없앤다. 미리 보기 뒤 문장을 많이 고쳤으면 다시 실행한다. 네이버 요약본도 같다.
 - front matter, shortcode, 이미지 경로, 링크, 팀 별칭, 가명 호칭은 바꾸지 않는다. 문체(해요체)도 바꾸지 않는다. (윤문은 문체를 그대로 두므로 초안부터 해요체로 쓴다) 윤문 뒤 `git diff`로 확인하고 깨졌으면 되돌린다.
