@@ -4,7 +4,8 @@
 # 사용법: tools/privacy-check.sh [경로 ...]
 #   경로는 레포 루트 기준이다. 경로를 주지 않으면 content/ 를 검사한다. 금지어 검사는 data/ 도 항상 함께 본다.
 #   종료 코드: 0 통과, 1 실패
-#   환경 변수: PRIVACY_NAMES_FILE (기본값 .private/names.txt)
+#   환경 변수: PRIVACY_NAMES_FILE (기본값 .private/names.txt, worktree 에서는 메인 작업 폴더의 것)
+#   금지어 파일이 없으면 로컬에서는 실패한다. CI(환경 변수 CI)에서만 금지어 검사를 건너뛴다.
 #
 # 검사 항목
 #   1. 금지어: 금지어 파일의 단어가 글(md/html/yaml/yml/txt)에 들어 있으면 실패
@@ -18,8 +19,11 @@ set -euo pipefail
 
 # 레포 루트에서 실행한다.
 cd "$(dirname "$0")/.."
+# shellcheck source=tools/private-path.sh
+. tools/private-path.sh
 
-NAMES_FILE="${PRIVACY_NAMES_FILE:-.private/names.txt}"
+# worktree 에서는 메인 작업 폴더의 .private/ 를 읽는다 (tools/private-path.sh)
+NAMES_FILE="${PRIVACY_NAMES_FILE:-$(private_path names.txt)}"
 IMAGE_LIMIT=$((2 * 1024 * 1024))
 VIDEO_LIMIT=$((3 * 1024 * 1024))
 GIF_LIMIT=$((3 * 1024 * 1024))
@@ -66,9 +70,13 @@ if [ "$HAS_DATA" -eq 0 ] && [ -d data ]; then
 fi
 
 # ── 1. 금지어 ──
-if [ ! -f "$NAMES_FILE" ]; then
-  printf 'ℹ️  금지어 파일(%s)이 없어 금지어 검사를 건너뜁니다. (CI에서는 정상)\n' "$NAMES_FILE"
-  printf '   로컬에서는 README의 「개인정보」 절차대로 금지어 파일을 만들어 주세요.\n'
+if [ ! -e "$NAMES_FILE" ]; then
+  if private_skip_ok; then
+    printf 'ℹ️  금지어 파일(%s)이 없어 금지어 검사를 건너뜁니다. (CI에서는 정상)\n' "$NAMES_FILE"
+  else
+    fail "$NAMES_FILE" "금지어 파일이 없어 실명 검사를 할 수 없음" \
+      "메인 작업 폴더에 README의 「개인정보」 절차대로 .private/names.txt를 만들기"
+  fi
 elif [ "${#TEXT_PATHS[@]}" -gt 0 ]; then
   WORDS_FILE="$TMPDIR_CHECK/words"
   # 주석(#)과 빈 줄을 빼고, 앞뒤 공백과 CR을 지운다. 원래 줄 번호를 같이 남긴다.
