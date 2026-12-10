@@ -103,7 +103,7 @@ tools/strip-metadata.sh content/posts/2026-10-24-week-02  # 사진 GPS 등 메�
 
 `privacy-check.sh`가 막는 것:
 
-- 금지어(`.private/names.txt`)가 글에 들어 있음 — 로컬 전용, CI에서는 건너뜁니다. 일치한 단어는 출력하지 않고 위치만 알려 줍니다.
+- 금지어(`.private/names.txt`)가 글에 들어 있음 — 로컬 전용, CI에서는 건너뜁니다. git worktree에서는 메인 작업 폴더의 `.private/`를 읽습니다. 로컬에서 금지어 파일이 없으면 검사를 건너뛰지 않고 실패합니다. 일치한 단어는 출력하지 않고 위치만 알려 줍니다.
 - 사진(jpg/png/heic/webp)에 GPS 정보가 남아 있음 → `tools/strip-metadata.sh <폴더>`
 - 이미지 2MB, 영상(mp4/webm) 3MB, GIF 3MB 초과
 - 영상에 오디오 트랙이 있음 → `tools/clip.sh`로 다시 변환

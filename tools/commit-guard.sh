@@ -6,6 +6,7 @@
 #   tools/commit-guard.sh message <파일>  커밋 메시지를 검사한다
 #   종료 코드: 0 통과, 1 차단
 #   환경 변수: PRIVACY_NAMES_FILE (기본값 .private/names.txt), PRIVACY_ROSTER_FILE (기본값 .private/roster.yaml)
+#             worktree 에서는 메인 작업 폴더의 .private/ 를 읽는다. 둘 다 없으면 로컬에서는 차단한다(CI 제외).
 #
 # staged 검사 항목
 #   1. 브랜치: main/master에서는 커밋하지 않는다
@@ -21,8 +22,12 @@ set -euo pipefail
 ROOT="$(git rev-parse --show-toplevel)"
 cd "$ROOT"
 
-NAMES_FILE="${PRIVACY_NAMES_FILE:-.private/names.txt}"
-ROSTER_FILE="${PRIVACY_ROSTER_FILE:-.private/roster.yaml}"
+# shellcheck source=tools/private-path.sh
+. tools/private-path.sh
+
+# worktree 에서는 메인 작업 폴더의 .private/ 를 읽는다 (tools/private-path.sh)
+NAMES_FILE="${PRIVACY_NAMES_FILE:-$(private_path names.txt)}"
+ROSTER_FILE="${PRIVACY_ROSTER_FILE:-$(private_path roster.yaml)}"
 
 FAIL_COUNT=0
 TMP="$(mktemp -d "${TMPDIR:-/tmp}/commit-guard.XXXXXX")"
@@ -49,6 +54,16 @@ build_words() {
   [ -s "$TMP/words" ]
 }
 
+# 금지어 목록이 비었을 때: CI 에서만 건너뛰고, 로컬에서는 차단한다
+no_words() {
+  if private_skip_ok; then
+    printf 'ℹ️  금지어 파일(%s)과 명단(%s)이 없어 실명 검사를 건너뜁니다. (CI)\n' "$NAMES_FILE" "$ROSTER_FILE"
+  else
+    fail "$1" "금지어 파일(.private/names.txt)과 명단(.private/roster.yaml)이 없어 실명 검사를 할 수 없음" \
+      "메인 작업 폴더에 README의 「개인정보」 절차대로 .private/를 만들기 (worktree는 메인 폴더의 .private/를 읽는다)"
+  fi
+}
+
 # 비밀 정보 패턴 (확장 정규식)
 SECRET_PATTERNS='AKIA[0-9A-Z]{16}|ASIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY-----|gh[pousr]_[A-Za-z0-9]{36,}|github_pat_[A-Za-z0-9_]{40,}|sk-ant-[A-Za-z0-9_-]{20,}|sk-(proj-)?[A-Za-z0-9]{32,}|xox[abprs]-[A-Za-z0-9-]{10,}|AIza[0-9A-Za-z_-]{35}|(postgres|postgresql|mysql|mongodb(\+srv)?|redis|amqp)://[^[:space:]:/@]+:[^[:space:]@]+@|(api[_-]?key|secret|token|passwd|password)["'"'"']?[[:space:]]*[:=][[:space:]]*["'"'"'][^"'"'"'[:space:]]{12,}["'"'"']'
 
@@ -63,6 +78,8 @@ check_message() {
         break
       fi
     done < "$TMP/words"
+  else
+    no_words "커밋 메시지"
   fi
   if grep -qE -e "$SECRET_PATTERNS" "$TMP/msg"; then
     fail "커밋 메시지" "비밀 정보(키·토큰)로 보이는 값이 있음" "메시지에서 지우고, 노출된 키는 폐기·재발급하기"
@@ -135,7 +152,7 @@ check_staged() {
       done
     done < "$TMP/text-files"
   else
-    printf 'ℹ️  금지어 파일(%s)과 명단(%s)이 없어 실명 검사를 건너뜁니다.\n' "$NAMES_FILE" "$ROSTER_FILE"
+    no_words "스테이지된 파일"
   fi
 
   # ── 4. 비밀 정보 (이번에 추가되는 줄만) ──

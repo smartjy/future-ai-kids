@@ -12,7 +12,7 @@
 
 ## 개인정보 검사
 - 커밋 전에 반드시 `tools/privacy-check.sh`를 실행한다. (pre-commit hook이 `content/`, `data/`를 자동 검사한다. hook은 `git config core.hooksPath .githooks`로 켠다)
-  - `tools/privacy-check.sh [경로 ...]` — 기본 `content/`, 금지어는 `data/`도 함께 본다. 종료 코드 0 통과, 1 실패. `.private/`가 없는 git worktree에서 돌리면 금지어 검사를 건너뛰므로 메인 작업 폴더에서 돌린다.
+  - `tools/privacy-check.sh [경로 ...]` — 기본 `content/`, 금지어는 `data/`도 함께 본다. 종료 코드 0 통과, 1 실패. git worktree에서는 메인 작업 폴더의 `.private/`를 읽는다(`tools/private-path.sh`). 금지어 파일이 없으면 로컬에서는 실패하고, CI에서만 금지어 검사를 건너뛴다.
   - 검사: 금지어(`.private/names.txt`, 로컬 전용), 사진 GPS, 크기(이미지 2MB, mp4/webm·GIF 3MB), 영상 오디오 트랙
   - GPS가 걸리면 `tools/strip-metadata.sh <글 폴더>`로 메타데이터를 지운다. 영상 크기·오디오는 `tools/clip.sh`로 다시 만든다.
   - hook을 `--no-verify`로 건너뛰지 않는다.
