@@ -9,7 +9,7 @@ allowed-tools: Read, Grep, Glob, Edit, Write, Skill, Agent, Bash(git status:*), 
 
 수업 메모로 한 주 기록 글을 쓰고, 사람이 미리 보기로 확인할 수 있는 상태까지 만든다.
 글을 쓰고 검토하는 규칙은 **이 스킬이 한 곳에서** 정한다. `/weekly-post`는 브랜치·글 폴더·PR·발행 확인만 맡고 이 단계를 이 스킬에 맡긴다.
-브랜치를 만들거나 커밋·push·PR을 하지 않는다. 시작하기 전에 `CLAUDE.md`를 읽고 그 규칙을 따른다. 이 레포는 퍼블릭이다.
+브랜치를 만들거나 커밋·push·PR을 하지 않는다. 시작하기 전에 `AGENTS.md`를 읽고 그 규칙을 따른다. 이 레포는 퍼블릭이다.
 
 인자: `$ARGUMENTS` (수업 날짜 `YYYY-MM-DD`. 비어 있으면 `notes/`에서 가장 최근 날짜 폴더를 제안하고 확인받는다)
 
@@ -33,7 +33,7 @@ allowed-tools: Read, Grep, Glob, Edit, Write, Skill, Agent, Bash(git status:*), 
   - 녹화본이 있으면 `/record-game` 4~5단계대로 클립·대표 이미지를 만들고 **클립 프레임**을 뽑는다. (`./tools/frames.sh <클립.mp4> _workspace/frames/<team-id>-clip 1`)
   - 영상 설명·`alt`·사실 검증은 원본 녹화가 아니라 클립 프레임으로 한다.
 - **사진**: 쓸 사진만 글 폴더에 복사하고 `./tools/strip-metadata.sh <글 폴더>`를 돌린다. 복사하기 전에 사진을 직접 열어 얼굴, 이름표, 교복·학교 로고, 화면 속 계정명·알림, 유리·모니터 반사가 없는지 본다. 있으면 쓰지 않는다.
-- 영상 규칙(얼굴, 소리, 4초 이하 GIF, `--crop`)은 `CLAUDE.md` 「영상 규칙」을 따른다.
+- 영상 규칙(얼굴, 소리, 4초 이하 GIF, `--crop`)은 `AGENTS.md` 「영상 규칙」을 따른다.
 
 ## 3. 초안 — `post-writer`
 

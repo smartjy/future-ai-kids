@@ -7,7 +7,7 @@ description: 토·일 저녁 8시에 예약 작업이 부른다. ai-class 일정
 
 토·일 저녁 8시에, 지난 7일 안에 끝난 수업의 기록 글을 PR까지 만들어 두고 사람에게 미리 보기를 보여 준다. 사람은 미리 보기를 보고 고칠 점을 이 세션에 말하거나 PR을 머지한다.
 사람이 지켜보지 않는 상태에서 돈다. `AskUserQuestion`으로 묻지 않는다. 사람이 정해야 하는 일이 생기면 아래 「멈춰야 할 때」대로 멈추고 알린다.
-시작하기 전에 `CLAUDE.md`, `.claude/commands/weekly-post.md`, `.claude/skills/draft-post/SKILL.md`, `.claude/skills/record-game/SKILL.md`를 읽고 따른다. 이 레포는 퍼블릭이다.
+시작하기 전에 `AGENTS.md`, `.claude/commands/weekly-post.md`, `.claude/skills/draft-post/SKILL.md`, `.claude/skills/record-game/SKILL.md`를 읽고 따른다. 이 레포는 퍼블릭이다.
 
 인자: 비어 있으면 지금 시각 기준으로 대상 수업을 찾는다. `YYYY-MM-DD <팀 별칭>`을 주면 그 수업만 한다.
 

@@ -8,7 +8,7 @@ allowed-tools: Read, Grep, Glob, Edit, Write, Skill, Agent, Bash(git status:*), 
 
 수업 메모를 바탕으로 한 주 기록 글을 쓰고, 검토를 거쳐 PR을 한 번 열고, 사람에게 로컬 미리 보기를 보여 준다. 사람은 고칠 점을 말하거나 머지한다. draft는 쓰지 않는다. 머지하면 바로 발행된다.
 이 레포는 퍼블릭이다. 글, 커밋 메시지, PR 본문, 브랜치 이름 어디에도 학생 실명, 학교명, 반, 동네 이름을 쓰지 않는다.
-시작하기 전에 `CLAUDE.md`를 읽고 그 규칙을 따른다.
+시작하기 전에 `AGENTS.md`를 읽고 그 규칙을 따른다.
 
 인자: `$ARGUMENTS` (수업 날짜 `YYYY-MM-DD`. 비어 있으면 1단계에서 묻는다)
 
@@ -59,7 +59,7 @@ hugo new content posts/YYYY-MM-DD-week-NN
 `Skill` 도구로 `/draft-post YYYY-MM-DD`를 실행한다. 글을 쓰고 검토하는 규칙은 그 스킬에 한 곳으로 모여 있다.
 
 - 사진·영상(게임 영상이 없으면 `/record-game`으로 녹화), `post-writer` 초안, `/humanize-korean` 윤문(`tools/humanize-body.sh`), `tools/privacy-check.sh`, `fact-checker`, `content-reviewer`, `privacy-reviewer`를 차례로 거친다.
-- 네이버 요약본(`naver.md`)은 지금 중단 상태라 건너뛴다. 다시 운영하면 `post-writer`에 작업 `요약본`을 맡기고 `CLAUDE.md` 「네이버 블로그 요약본」 규칙을 따른다.
+- 네이버 요약본(`naver.md`)은 지금 중단 상태라 건너뛴다. 다시 운영하면 `post-writer`에 작업 `요약본`을 맡기고 `AGENTS.md` 「네이버 블로그 요약본」 규칙을 따른다.
 - `/draft-post`가 검토를 마치면 5단계로 간다.
 
 ## 5. 커밋하고 PR 열기

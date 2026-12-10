@@ -9,7 +9,7 @@ allowed-tools: Read, Grep, Glob, Edit, Write, mcp__claude-artifacts__list_artifa
 
 학생들이 AI 앱에서 만든 게임을 세션이 실행해 녹화하고, 기록 글에 넣을 결과물을 만든다.
 녹화는 **수업이 끝난 뒤** 세션이 한 것이다. 글과 메모에 그렇게 밝히고, 녹화하며 고른 행동을 수업 내용처럼 쓰지 않는다.
-시작하기 전에 `CLAUDE.md`의 「영상 규칙」을 읽는다. 이 레포는 퍼블릭이다.
+시작하기 전에 `AGENTS.md`의 「영상 규칙」을 읽는다. 이 레포는 퍼블릭이다.
 
 인자: `$ARGUMENTS` (수업 날짜, 팀 id, 있으면 아티팩트 URL)
 
