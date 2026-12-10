@@ -81,6 +81,12 @@
 ./tools/clip.sh "notes/1주차 수업.mp4" 01:05 6 content/posts/2026-10-24-week-02 app-demo --crop 1280:600:0:120 --blur 200:80:1000:20
 ```
 
+## 작업 폴더 (Projects 공통 규칙)
+- 이 저장소는 `<root>/40-class/future-ai-kids`에 있다. `<root>`는 여러 저장소를 모아 둔 Projects 폴더이고, 공통 규칙은 `<root>/AGENTS.md`에 있다.
+- git worktree는 저장소 밖 `<root>/_workspace/future-ai-kids/<브랜치>`에 만든다. 브랜치 이름의 `/`는 `-`로 바꿔 폴더 이름으로 쓴다. 저장소 폴더에서: `git worktree add ../../_workspace/future-ai-kids/<type>-<name> -b <type>/<name> origin/main`. 저장소 안(`.claude/worktrees/` 등)에는 만들지 않는다.
+- 저장소 밖으로 나가는 일회성 산출물(스크린샷, 영상, 실험)은 `<root>/_scratch/<YYYYMMDD>-<slug>/`에 둔다.
+- PR이 머지되면 그 worktree를 `git worktree remove`로 지우고 로컬 브랜치도 지운다.
+
 ## 빌드 확인
 - `hugo --gc --minify --printPathWarnings`가 경고 없이 끝나야 한다.
 - 미리 보기: `hugo server`
