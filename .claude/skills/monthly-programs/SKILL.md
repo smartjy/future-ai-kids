@@ -7,7 +7,7 @@ description: 매주 월요일 아침 예약 작업이 부르고, 그달 첫 월�
 
 목적: 학생들이 내년에 AI 캠프·교육·대회에 최대한 많이 참여할 수 있게, 접수를 놓치지 않도록 일정을 매달 확인하고 블로그 달력(`/calendar/`)과 안내문으로 알린다.
 예약 작업으로 돌 때는 사람이 지켜보지 않는다. `AskUserQuestion`으로 묻지 않는다. 사람이 정해야 하는 일은 PR 본문과 안내문의 「사람이 정할 것」에 적는다.
-시작하기 전에 `CLAUDE.md`와 `data/events.yaml` 머리 주석을 읽고 따른다. 이 레포는 퍼블릭이다.
+시작하기 전에 `AGENTS.md`와 `data/events.yaml` 머리 주석을 읽고 따른다. 이 레포는 퍼블릭이다.
 
 인자: 비어 있으면 오늘 날짜 기준이다. `YYYY-MM`을 주면 그달을 「이번 달」로 본다. 사람이 직접 부르면 첫 월요일 판정 없이 바로 한다.
 
@@ -49,7 +49,7 @@ description: 매주 월요일 아침 예약 작업이 부르고, 그달 첫 월�
 - `name`에 학교명, 동네 이름(구 이름 포함), 학생 이름을 쓰지 않는다. 동네 프로그램은 「구청 AI 캠프」처럼 쓴다. 팀 별칭도 넣지 않는다.
 - 지난 일정은 지우지 않는다. (달력에 남는다)
 - 바뀐 것이 없으면 브랜치·PR 없이 4단계 안내문만 만든다.
-- 바뀐 것이 있으면 `CLAUDE.md`대로 `tools/privacy-check.sh data/`를 돌리고, `hugo --gc --minify --printPathWarnings`가 경고 없이 끝나는지 본다. `data/`가 바뀐 PR이므로 `privacy-reviewer`를 부른다. 그다음 커밋하고, `/security-audit` 가이드 모드를 거쳐 push하고 PR을 연다. (`main`에 직접 push하지 않는다)
+- 바뀐 것이 있으면 `AGENTS.md`대로 `tools/privacy-check.sh data/`를 돌리고, `hugo --gc --minify --printPathWarnings`가 경고 없이 끝나는지 본다. `data/`가 바뀐 PR이므로 `privacy-reviewer`를 부른다. 그다음 커밋하고, `/security-audit` 가이드 모드를 거쳐 push하고 PR을 연다. (`main`에 직접 push하지 않는다)
 - PR 본문: 바꾼 일정 표(이름, 날짜, 근거 주소), 「검증」(privacy-check·빌드·privacy-reviewer·security-audit 결과), 「사람이 정할 것」, 끝에 「매달 일정 확인으로 만든 PR이에요. 사람이 확인한 뒤 머지해요.」
 
 ## 4. 안내문 만들기

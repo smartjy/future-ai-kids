@@ -56,7 +56,7 @@
      - front matter: `title`, `date`, `draft: true`, `tags`, `teams`, `summary`, `cover`
      - 본문 골격: 이번 주 주제(그 주 주제를 그대로 제목으로) → 오늘의 수업 흐름 → 활성 팀마다 `## <emoji> <별칭>` 섹션(학생들이 만든 것 / 학생들의 한마디) → 다음 주 예고
      - 팀 섹션과 `teams` 값은 `site.Data.teams`에서 `active: true`인 팀으로 자동 생성한다. 그 주에 쉰 팀은 지운다.
-   - `CLAUDE.md`
+   - `AGENTS.md`
      - 글쓰기 규칙: 학생들 눈높이의 따뜻한 톤, archetype 구조 유지, 호칭은 「○○○ 연구원」처럼 성은 그대로·이름은 초성이 같은 가명 + 연구원 (명단은 `.private/roster.yaml`)
      - 메모(`notes/`)와 실명 목록(`.private/`)은 커밋하지 않는다.
      - 개인정보 원칙(위 퍼블릭 레포 원칙 요약), main 직접 push 금지
@@ -112,7 +112,7 @@
 3. `.githooks/pre-commit`에서 `tools/privacy-check.sh` 실행. README에 `git config core.hooksPath .githooks` 안내
 4. `pr-check.yml`에서도 `tools/privacy-check.sh` 실행
 5. 서브 에이전트 `.claude/agents/privacy-reviewer.md` 작성 (아래 「서브 에이전트」 참고)
-6. `CLAUDE.md` 개인정보 섹션 보강
+6. `AGENTS.md` 개인정보 섹션 보강
    - 커밋 전에 반드시 `tools/privacy-check.sh`를 실행한다.
    - 메모에 실명이 있으면 글에는 `.private/roster.yaml`의 가명으로 바꿔 쓰고, 바꾼 사실은 PR 설명에만 남긴다. 실명 자체는 PR에도 쓰지 않는다.
    - 개인정보 커밋을 발견하면 추가 커밋으로 덮지 말고 즉시 멈추고 사람에게 보고한다.
@@ -150,7 +150,7 @@
    - 출력: `<video autoplay loop muted playsinline preload="metadata" poster="...">`, 같은 폴더의 포스터를 자동으로 찾는다.
    - `.gif`면 `<img>`로 출력한다.
    - `alt` 필수, 없으면 빌드 경고(`warnf`)
-3. `CLAUDE.md` 영상 규칙
+3. `AGENTS.md` 영상 규칙
    - 얼굴이 나오지 않는 영상만 쓴다. (위에서 내려다본 손·화면 구도, 화면 녹화)
    - blur는 보조 수단이다. 얼굴이 움직이며 나오는 장면은 쓰지 않는다.
    - 소리는 항상 제거한다.
@@ -173,7 +173,7 @@
    1. 수업 날짜, 이번 주 참여한 팀, 메모 위치(`notes/YYYY-MM-DD/` 안 `class.md` 공통 + 팀마다 `<team-id>.md`, 미디어는 `media/`)를 확인한다.
    2. `post/week-NN` 브랜치를 만든다.
    3. `hugo new content posts/YYYY-MM-DD-week-NN`로 글 폴더를 만든다.
-   4. 메모를 바탕으로 CLAUDE.md 규칙에 맞춰 본문을 쓴다. (`draft: true`)
+   4. 메모를 바탕으로 AGENTS.md 규칙에 맞춰 본문을 쓴다. (`draft: true`)
    5. **`/humanize-korean`으로 윤문한다.**
    6. 사진은 `tools/strip-metadata.sh`, 영상은 `tools/clip.sh`로 처리한다.
    7. `tools/privacy-check.sh`를 통과시킨다.
@@ -198,7 +198,7 @@
    - 제목: GitHub 글과 같다.
    - 본문: 핵심 3~4줄(공통), 팀마다 「학생들의 한마디」 1개, 대표 이미지 1장 위치 표시
    - 마지막 줄: `전체 기록 보기 → https://smartjy.github.io/future-ai-kids/posts/<slug>/`
-3. `CLAUDE.md` 규칙
+3. `AGENTS.md` 규칙
    - 네이버에는 전문을 복사하지 않는다. (유사 문서로 판단되면 노출이 줄어든다)
    - GitHub에 먼저 발행한 뒤 네이버에 올린다.
    - 이미지는 네이버 에디터에서 직접 업로드한다.
