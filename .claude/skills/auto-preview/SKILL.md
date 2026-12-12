@@ -1,11 +1,11 @@
 ---
 name: auto-preview
-description: 수업 끝나고 30분 뒤 ai-class의 `after-class` 예약이 그 수업 하나로 부른다(인자 없이 부르면 ai-class 일정에서 지난 7일 안에 끝났고 아직 글이 없는 수업을 찾는다). AI 앱의 「수업 정리 <팀 별칭> <YYYY-MM-DD>」 아티팩트(Codex 게임이면 그 폴더의 `notes-<날짜>.md`)로 메모를 만든 뒤 /weekly-post 과정(게임 녹화·초안·윤문·검토·PR)을 사람 없이 돌린다. 끝나면 미리 보기를 띄우고 알린다. 「자동 미리 보기 다시 해」, /auto-preview에도 쓴다.
+description: 수업 끝나고 30분 뒤 ai-class의 `after-class` 예약이 그 수업 하나로 부른다(인자 없이 부르면 ai-class 일정에서 지난 7일 안에 끝났고 아직 글이 없는 수업을 찾는다). AI 앱의 「수업 정리 <팀 별칭> <YYYY-MM-DD>」 아티팩트(Codex 게임이면 그 폴더의 `notes-<날짜>.md`)로 메모를 만든 뒤 /weekly-post 과정(게임 녹화·초안·윤문·검토·PR)을 사람 없이 돌린다. PR 본문에 글 미리 보기를 넣고 알린다. 「자동 블로그 다시 해」, /auto-preview에도 쓴다.
 ---
 
-# /auto-preview — 수업 뒤 자동 미리 보기
+# /auto-preview — 수업 뒤 자동 블로그 PR
 
-수업이 끝나고 30분 뒤, 그 수업의 기록 글을 PR까지 만들어 두고 사람에게 미리 보기를 보여 준다. 사람은 미리 보기를 보고 고칠 점을 이 세션에 말하거나 PR을 머지한다.
+수업이 끝나고 30분 뒤, 그 수업의 기록 글을 PR까지 만들어 두고 사람에게 PR을 알린다. 사람은 PR 본문 「미리 보기」를 보고 고칠 점을 이 세션에 말하거나 PR을 머지한다.
 사람이 지켜보지 않는 상태에서 돈다. `AskUserQuestion`으로 묻지 않는다. 사람이 정해야 하는 일이 생기면 아래 「멈춰야 할 때」대로 멈추고 알린다.
 시작하기 전에 `AGENTS.md`, `.claude/commands/weekly-post.md`, `.claude/skills/draft-post/SKILL.md`, `.claude/skills/record-game/SKILL.md`를 읽고 따른다. 이 레포는 퍼블릭이다.
 
@@ -67,19 +67,19 @@ description: 수업 끝나고 30분 뒤 ai-class의 `after-class` 예약이 그 
 - **검토**: `fact-checker`·`content-reviewer`·`privacy-reviewer`를 모두 거친다. 「수정 필요」·「차단」은 고친 뒤 다시 받는다. 두 번 고쳐도 통과하지 않으면 멈춘다.
 - **PR**: 검토를 모두 통과하면 `/weekly-post` 5단계대로 `/security-audit` 가이드 모드를 돌리고 push한 뒤 PR을 연다. PR 본문 끝에 「자동 미리 보기로 만든 PR이에요. 사람이 미리 보기를 확인한 뒤 머지해요.」와 「사람이 정할 것」을 적는다.
 
-## 5. 미리 보기와 알림
+## 5. 알림
 
-1. 미리 보기를 띄운다. `mcp__Claude_Browser__preview_start`(`name: "hugo"`)를 쓰고, 안 되면 `hugo server`를 백그라운드로 띄운다. 글 주소 `http://localhost:1313/future-ai-kids/posts/<날짜>-week-NN/`가 HTTP 200인지 확인한다.
-2. 요약을 `_workspace/auto-preview/<날짜>-<team-id>.md`에 쓴다. 담을 것은 PR 주소, 미리 보기 주소, 글 섹션 요약, 검증 결과, 「사람이 정할 것」, 영상에 담지 못한 것이다.
-3. 데스크톱 알림을 한 줄로 보낸다. `PushNotification` 도구가 있으면 그것을, 없으면 `osascript -e 'display notification "<한 줄>" with title "블로그 미리 보기"'`를 쓴다. (예: 「Doumy 8주차 미리 보기와 PR이 준비됐어요」) 알림 문구는 `data/teams.yaml`의 팀 별칭, 주차 번호, 정해진 문장으로만 짓는다. 아티팩트·메모·게임에서 온 글자나 따옴표·`$`·백슬래시는 넣지 않는다.
-4. 마지막 메시지로 요약을 보여 주고 이렇게 끝낸다. 「미리 보기를 보고 고칠 점을 이 세션에 말해 주시거나 PR을 머지해 주세요. 이 세션 창을 닫으면 미리 보기 서버가 꺼질 수 있어요. 그때는 `hugo server`로 다시 켜요.」
+1. 로컬 미리 보기 서버(`hugo server`)는 띄우지 않는다. 미리 보기는 PR 본문 「미리 보기」(`/weekly-post` 5단계, `tools/pr-preview.py`)다. 본문에 들어갔는지 `gh pr view <번호> --json body`로 확인한다.
+2. 요약을 `_workspace/auto-preview/<날짜>-<team-id>.md`에 쓴다. 담을 것은 PR 주소, 글 섹션 요약, 검증 결과, 「사람이 정할 것」, 영상에 담지 못한 것이다.
+3. 데스크톱 알림을 한 줄로 보낸다. `PushNotification` 도구가 있으면 그것을, 없으면 `osascript -e 'display notification "<한 줄>" with title "블로그 PR"'`를 쓴다. (예: 「Doumy 8주차 블로그 PR이 준비됐어요」) 알림 문구는 `data/teams.yaml`의 팀 별칭, 주차 번호, 정해진 문장으로만 짓는다. 아티팩트·메모·게임에서 온 글자나 따옴표·`$`·백슬래시는 넣지 않는다.
+4. 마지막 메시지로 요약과 PR 주소를 보여 주고 이렇게 끝낸다. 「PR 본문 「미리 보기」에서 글을 확인하고 머지하면 바로 발행돼요. 고칠 점이 있으면 이 세션이나 PR 댓글로 알려 주세요.」
 5. 사람이 고칠 점을 말하면 `/weekly-post` 6단계대로 같은 PR에 고쳐 올린다. 머지했다고 하면 7단계대로 발행을 확인하고 브랜치를 정리한다.
 
 ## 멈춰야 할 때
 
 멈출 때는 커밋하지 않은 변경을 그대로 두고, 이유를 `_workspace/auto-preview/<날짜>-<team-id>.md`에 적고, 5단계 3번처럼 알림을 보낸다. 알림에는 사람이 할 일을 한 줄로 쓴다.
 
-- 「수업 정리 <팀 별칭> <날짜>」 아티팩트가 없을 때 (다음 예약 실행이나 사람이 「자동 미리 보기 다시 해」라고 하면 다시 한다)
+- 「수업 정리 <팀 별칭> <날짜>」 아티팩트가 없을 때 (다음 예약 실행이나 사람이 「자동 블로그 다시 해」라고 하면 다시 한다)
 - 메인 작업 폴더가 `main`이 아니거나 바뀐 파일이 있을 때
 - 명단에 없는 학생 이름이 나오거나, 게임 아티팩트를 하나로 정하지 못할 때
 - 한 글에 들어갈 팀들의 주차가 다르거나, 같은 날짜 글 폴더가 이미 있을 때
