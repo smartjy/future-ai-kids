@@ -55,7 +55,7 @@
 - 메모는 `notes/YYYY-MM-DD/` 폴더에 `class.md`(공통: 강의 주제, 수업 흐름, 다음 주 예고)와 팀마다 `<team-id>.md`(예: `team1.md`)로 둔다. 쉰 팀은 파일을 만들지 않는다. 미디어 원본은 `notes/YYYY-MM-DD/media/`에 두고 파일 이름 앞에 팀 id(공통이면 `class-`)를 붙인다. 메모 예시는 `notes.example/2026-10-24/`에 있다.
 - 실명과 가명의 대응은 `.private/roster.yaml`에만 둔다. 다른 파일(글, 주석, scratchpad, 커밋 메시지, PR 본문)에는 남기지 않는다.
 - 윤문과 `fact-checker`·`content-reviewer`·`privacy-reviewer`를 거치면 바로 PR을 열고, 사람에게 로컬 `hugo server` 미리 보기를 PR 주소와 함께 보여 준다. 사람이 고칠 점을 말하면 같은 PR 브랜치에 고쳐 올리고(고친 범위만큼 다시 검토), 괜찮으면 사람이 머지해 바로 발행된다.
-- 토·일 저녁 8시에 예약 작업이 `/auto-preview`로 지난 7일 안에 끝났고 아직 글이 없는 수업마다 이 과정을 자동으로 돌려 PR과 미리 보기를 만들어 둔다. 사람이 보고 머지하면 발행된다. 수업 일정은 돌 때마다 `tools/ended-classes.sh`가 ai-class를 pull해 날짜 파일에서 읽으므로, 일정이 달·주마다 바뀌어도 ai-class에 날짜 파일만 올리면 된다. 수업 정리는 AI 앱에서 만든 「수업 정리 <팀 별칭> <YYYY-MM-DD>」 아티팩트에서 가져온다. 자세한 순서는 `.claude/skills/auto-preview/SKILL.md`에 있다.
+- 수업이 끝나고 30분 뒤 ai-class의 `after-class` 예약(일정은 ai-class `teams/schedule.md`)이 오락실 게임 PR을 만든 뒤 `/auto-preview <날짜> <팀>`으로 그 수업의 이 과정을 자동으로 돌려 PR과 미리 보기를 만들어 둔다. 인자 없이 부르면 지난 7일 안에 끝났고 아직 글이 없는 수업을 모두 찾는다. 사람이 보고 머지하면 발행된다. 인자 없이 돌 때는 `tools/ended-classes.sh`가 ai-class를 pull해 날짜 파일에서 읽으므로, 일정이 달·주마다 바뀌어도 ai-class에 날짜 파일만 올리면 된다. 수업 정리는 AI 앱에서 만든 「수업 정리 <팀 별칭> <YYYY-MM-DD>」 아티팩트에서 가져온다. 자세한 순서는 `.claude/skills/auto-preview/SKILL.md`에 있다.
 
 ## 월간 AI 프로그램 일정 (/monthly-programs)
 - 매달 첫 월요일에 예약 작업이 `/monthly-programs`로 초·중·고 AI 캠프·교육·대회 일정을 확인해 `data/events.yaml`(달력)을 PR로 고치고 학생·부모 안내문을 만든다. 순서는 `.claude/skills/monthly-programs/SKILL.md`에 있다.
