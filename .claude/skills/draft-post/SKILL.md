@@ -7,7 +7,7 @@ allowed-tools: Read, Grep, Glob, Edit, Write, Skill, Agent, Bash(git status:*), 
 
 # /draft-post — 기록 글 초안부터 검토까지
 
-수업 메모로 한 주 기록 글을 쓰고, 사람이 미리 보기로 확인할 수 있는 상태까지 만든다.
+수업 메모로 한 주 기록 글을 쓰고, PR에서 확인할 수 있는 상태까지 만든다.
 글을 쓰고 검토하는 규칙은 **이 스킬이 한 곳에서** 정한다. `/weekly-post`는 브랜치·글 폴더·PR·발행 확인만 맡고 이 단계를 이 스킬에 맡긴다.
 브랜치를 만들거나 커밋·push·PR을 하지 않는다. 시작하기 전에 `AGENTS.md`를 읽고 그 규칙을 따른다. 이 레포는 퍼블릭이다.
 
@@ -95,11 +95,11 @@ hugo --gc --minify --printPathWarnings --destination "$(mktemp -d)"
 - **차단**이면 보고된 파일·이유대로 고치고 5단계 검사 후 다시 맡긴다. **통과**가 나올 때까지 다음 단계로 가지 않는다.
 - 같은 작업 폴더에 다른 팀의 커밋하지 않은 글 폴더가 있으면 검토 범위를 이 글 폴더로 한정한다고 밝힌다.
 
-## 9. 사람에게 미리 보기로 보여 주기
+## 9. 사람에게 보여 주기
 
 다음을 한 번에 보여 준다. 실명은 쓰지 않는다.
 
-- **미리 보기**: `hugo server` → `http://localhost:1313/future-ai-kids/posts/YYYY-MM-DD-week-NN/` (세션이 서버를 띄워도 된다)
+- **미리 보기**: 로컬 서버를 띄우지 않는다. PR을 열면 PR 본문 「미리 보기」(`tools/pr-preview.py`)에서 본다(`/weekly-post` 5단계).
 - **파일 위치**: `index.md`와 쓴 미디어 파일
 - **본문**: 섹션마다 두세 줄 요약 (짧으면 전문)
 - **검증 결과**: fact-checker(고친 문장 전·후), content-reviewer(고친 것, 남은 권장 수정), privacy-reviewer, privacy-check, 빌드
