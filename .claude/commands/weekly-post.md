@@ -39,7 +39,7 @@ allowed-tools: Read, Grep, Glob, Edit, Write, Skill, Agent, Bash(git status:*), 
 메인 작업 폴더는 `main`에 두고 브랜치를 바꾸지 않는다(예약 작업도 이 폴더를 읽는다). 글은 worktree에서 쓴다.
 
 ```bash
-git fetch origin main
+/usr/bin/lockf -t 120 ~/.class-git.lock git fetch origin main   # 예약(auto-preview)에서는 run.sh가 받아 두니 하지 않는다
 git worktree add ../../_workspace/future-ai-kids/post-<팀 별칭 소문자>-week-NN -b post/<팀 별칭 소문자>-week-NN origin/main   # 예: post/wanted-week-02
 cd ../../_workspace/future-ai-kids/post-<팀 별칭 소문자>-week-NN
 ```
