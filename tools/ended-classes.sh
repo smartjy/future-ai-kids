@@ -2,7 +2,8 @@
 # ai-class 일정에서 "지난 7일 안에 끝난(끝난 지 30분 이상)" 수업을 찾는다. /auto-preview 1단계가 맨 먼저 부른다.
 # 수업마다 예약(ai-class after-class)이 수업 하나를 인자로 주지만, 인자 없이 부르면 예약이 빠진 수업까지 잡히도록 7일을 본다. 이미 글·PR이 있는 수업은 /auto-preview가 거른다.
 # 일정은 ../ai-class/teams/<별칭 소문자>/<YYYY-MM-DD>.md 첫 줄에서 읽는다. (꼴: `# Doumy 9회차 (2026-12-06 일 16:00~18:00)`)
-# 실행할 때마다 ai-class를 git pull --ff-only로 최신으로 맞춘다. (실패하면 경고만 하고 로컬 일정으로 본다) ai-class 파일은 고치지 않는다.
+# 실행할 때마다 ai-class를 git pull --ff-only로 최신으로 맞춘다. 원래 폴더의 pull이 겹치지 않게 ~/.class-git.lock(lockf)을 잡는다.
+# (실패하면 경고만 하고 로컬 일정으로 본다) AI_CLASS_NO_PULL=1이면 pull하지 않는다. ai-class 파일은 고치지 않는다.
 #
 # 사용법: tools/ended-classes.sh [AI_CLASS 경로, 기본 ../ai-class]
 #   출력: 대상 수업마다 한 줄 `<팀 별칭> <YYYY-MM-DD> <시작>~<끝>` (끝난 시각 순). 대상이 없으면 아무것도 출력하지 않는다.
@@ -15,8 +16,12 @@ TEAMS_FILE="data/teams.yaml"
 [ -d "$AI_CLASS/teams" ] || { echo "❌ $AI_CLASS/teams 폴더가 없습니다. ai-class를 이 레포 옆에 클론하세요." >&2; exit 1; }
 [ -f "$TEAMS_FILE" ] || { echo "❌ $TEAMS_FILE이 없습니다." >&2; exit 1; }
 
-if [ -d "$AI_CLASS/.git" ]; then
-  git -C "$AI_CLASS" pull -q --ff-only >/dev/null 2>&1 || echo "⚠️  ai-class를 pull하지 못해 로컬 일정으로 봅니다." >&2
+if [ -d "$AI_CLASS/.git" ] && [ -z "${AI_CLASS_NO_PULL:-}" ]; then
+  if [ -x /usr/bin/lockf ]; then
+    /usr/bin/lockf -t 120 "$HOME/.class-git.lock" git -C "$AI_CLASS" pull -q --ff-only >/dev/null 2>&1 || echo "⚠️  ai-class를 pull하지 못해(잠금 시간 초과 포함) 로컬 일정으로 봅니다." >&2
+  else
+    git -C "$AI_CLASS" pull -q --ff-only >/dev/null 2>&1 || echo "⚠️  ai-class를 pull하지 못해 로컬 일정으로 봅니다." >&2
+  fi
 fi
 
 # 날짜·시각 → epoch (macOS date, 없으면 GNU date)

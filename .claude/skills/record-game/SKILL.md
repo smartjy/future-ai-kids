@@ -37,10 +37,10 @@ allowed-tools: Read, Grep, Glob, Edit, Write, mcp__claude-artifacts__list_artifa
 cd _workspace/rec && node <team-id>-rec.js
 ```
 
-**예약(Codex)에서 녹화**: Codex 샌드박스에서는 Chrome이 켜지지 않는다. 그래서 직접 실행하지 않고 ai-class `~/.class-after/run.sh`에 맡긴다.
-- 게임 사본과 녹화 스크립트는 원래 작업 폴더의 `_workspace/`(`game/<team-id>/`, `rec/<team-id>-rec.js`)에 둔다. `playwright-core`가 거기 있다.
-- 「바꿀 곳」만 고친다. `require` 줄과 「아래는 그대로 둔다」 아래는 템플릿 그대로 둔다. 앞부분에 `process`, 파일 경로를 받는 Playwright 옵션(`path:`, `saveAs`, `setInputFiles`), 새 브라우저·컨텍스트, `route`·`expose*`·`addInitScript`를 쓰지 않는다. 하나라도 다르면 `run.sh`가 녹화하지 않는다.
-- 마지막 메시지 첫 줄을 「녹화: <team-id>-rec.js」로 쓰고 멈춘다. `run.sh`가 샌드박스 밖에서 3분 제한으로 녹화한 뒤, 종료 코드·로그·녹화 파일 경로를 새 Codex 실행에 넘긴다. 다시 녹화는 모두 두 번까지다.
+**예약(Codex)에서 녹화**: Codex 샌드박스에서는 Chrome이 켜지지 않는다. Codex가 쓴 JavaScript는 샌드박스 밖에서 돌리지 않으므로, 예약에서는 녹화 스크립트(`rec-template.js`)를 쓰지 않는다.
+- 게임 사본은 메인 작업 폴더의 `_workspace/game/<team-id>/bot.html`(읽기용 훅 한 줄만 더함), 녹화 데이터는 `_workspace/rec/<team-id>-rec.json`에 둔다.
+- 녹화 데이터 형식은 ai-class `.claude/skills/after-class/recorder/record.js` 맨 위 설명을 따른다(허용된 키 누르기·클릭·글자 넣기·기다리기, 시간, 화면 크기, 읽을 상태 값). 거기 없는 키를 쓰면 녹화기가 거부한다.
+- 마지막 메시지 첫 줄을 「녹화: <team-id>」로 쓰고 멈춘다. ai-class `~/.class-after/run.sh`가 그 사본을 Codex가 쓸 수 없는 고정 녹화기(Mac mini `~/.class-recorder/record.js`)로 3분 제한 안에서 녹화하고, 녹화 파일과 진행 기록(`_workspace/rec/out-<team-id>/`)을 새 Codex 실행에 넘긴다. 녹화 요청은 모두 두 번까지다.
 
 - 게임의 핵심 흐름(시작 → 플레이 → 클리어나 결과 화면)이 나오게 한다. 조작이 서툴러 원하는 장면이 안 나오면 「한 번의 조작」을 고쳐 다시 녹화한다. (예: 탄약이 떨어졌는데 계속 던져 「없어요」 문구가 쌓이면 남은 수를 보고 던지게 고친다)
 - 녹화본을 `notes/YYYY-MM-DD/media/<team-id>-game.webm`으로 옮긴다. 원본은 레포에 넣지 않는다.
