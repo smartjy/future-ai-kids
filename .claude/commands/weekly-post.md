@@ -1,5 +1,5 @@
 ---
-description: 수업 메모로 이번 주 기록 글을 쓰고(/draft-post), 검토를 통과하면 draft false로 PR을 열어 PR 본문에 글 미리 보기를 넣고, 머지 뒤 발행을 확인한다
+description: 수업 메모로 이번 주 기록 글을 쓰고, 검토를 통과하면 draft false로 PR을 열어 PR 본문에 글 미리 보기를 넣고, 머지 뒤 발행을 확인한다
 argument-hint: "[수업 날짜 YYYY-MM-DD]"
 allowed-tools: Read, Grep, Glob, Edit, Write, Skill, Agent, Bash(git status:*), Bash(git diff:*), Bash(git log:*), Bash(git branch:*), Bash(git switch:*), Bash(git checkout:*), Bash(git fetch:*), Bash(git pull:*), Bash(git add:*), Bash(git commit:*), Bash(git push:*), Bash(gh pr create:*), Bash(gh pr view:*), Bash(hugo:*), Bash(ls:*), Bash(cp:*), Bash(mkdir:*), Bash(file:*), Bash(ffprobe:*), Bash(./tools/privacy-check.sh:*), Bash(./tools/strip-metadata.sh:*), Bash(./tools/clip.sh:*), Bash(./tools/frames.sh:*), Bash(./tools/humanize-body.sh:*), Bash(gh run list:*)
 ---
@@ -26,7 +26,7 @@ allowed-tools: Read, Grep, Glob, Edit, Write, Skill, Agent, Bash(git status:*), 
   - `class.md`가 없으면 첫 섹션 제목(그 주 주제)은 메모의 흐름으로 짓고, 사람에게 보여 줄 때 「사람이 정할 것」에 넣는다.
 - **미디어 위치**: 사진·영상 원본은 `notes/YYYY-MM-DD/media/`에 둔다. 파일 이름 앞에 팀 id(공통이면 `class-`)를 붙인다.
 - **게임 영상**: 글에는 정리한 수업 내용과 그 주 게임 영상(게임 화면 녹화)이 함께 들어간다. 참여 팀마다 `media/`에 `<team-id>-game.*`(mp4/webm/mov) 같은 게임 화면 녹화가 있는지 직접 본다.
-  - 게임 녹화는 사람이 하지 않는다. 없으면 4단계(`/draft-post`)에서 세션이 `/record-game`으로 녹화한다. 사람에게는 녹화를 부탁하지 말고, 그 주 수업이 끝났을 때의 최신 게임 링크(아티팩트 URL)만 받는다. 링크를 모르면 `/record-game` 1단계대로 최근 아티팩트 목록을 보여 주고 고르게 한다.
+  - 게임 녹화는 사람이 하지 않는다. 없으면 4단계에서 세션이 `/record-game`으로 녹화한다. 사람에게는 녹화를 부탁하지 말고, 그 주 수업이 끝났을 때의 최신 게임 링크(아티팩트 URL)만 받는다. 링크를 모르면 `/record-game` 1단계대로 최근 아티팩트 목록을 보여 주고 고르게 한다.
   - 그 주에 게임을 만들지 않았다고 사람이 확인한 팀만 영상 없이 쓴다. 그 사실은 PR 본문 「사용한 미디어」에 적는다.
   - 녹음 앱의 소리 파일(`audio.mp4` 등)은 영상이 아니다. 소리는 쓰지 않으므로 글에 넣지 않는다.
 
@@ -54,13 +54,13 @@ hugo new content posts/YYYY-MM-DD-week-NN
 - `content/posts/YYYY-MM-DD-week-NN/index.md`가 `draft: false`로 생긴다. draft는 쓰지 않으니 `true`로 바꾸지 않는다. 번들 아키타입이면 같은 폴더에 `naver.md`도 함께 생긴다.
 - front matter `date`는 수업 날짜(`YYYY-MM-DDT10:00:00+09:00` 꼴)로 고친다.
 
-## 4. 초안부터 검토까지 — `/draft-post`
+## 4. 수업 글 작성과 검토
 
-`Skill` 도구로 `/draft-post YYYY-MM-DD`를 실행한다. 글을 쓰고 검토하는 규칙은 그 스킬에 한 곳으로 모여 있다.
+`.claude/references/post-review.md`의 순서대로 작성하고 검토한다.
 
 - 사진·영상(게임 영상이 없으면 `/record-game`으로 녹화), `post-writer` 초안, `/humanize-korean` 윤문(`tools/humanize-body.sh`), `tools/privacy-check.sh`, `fact-checker`, `content-reviewer`, `privacy-reviewer`를 차례로 거친다.
 - 네이버 요약본(`naver.md`)은 지금 중단 상태라 건너뛴다. 다시 운영하면 `post-writer`에 작업 `요약본`을 맡기고 `AGENTS.md` 「네이버 블로그 요약본」 규칙을 따른다.
-- `/draft-post`가 검토를 마치면 5단계로 간다.
+- 별도 초안 승인 없이 검토를 마치면 5단계로 간다.
 
 ## 5. 커밋하고 PR 열기
 
@@ -72,7 +72,7 @@ git commit -m "<팀 별칭> NN주차 수업 기록"
 
 - 커밋 메시지는 한국어로, 실명 없이 쓴다.
 - push하기 전에 `/security-audit`를 가이드 모드로 실행해 이 브랜치의 변경(`main` 대비)을 보안 관점에서 검토받는다. 파일은 만들지 않는다. 취약점이 나오면 고치고 커밋한 뒤 다시 실행한다. 결과는 PR 본문 「검증」에 적는다.
-- `/draft-post` 검토(`fact-checker`·`content-reviewer`·`privacy-reviewer`)를 모두 통과하고 `hugo --gc --minify --printPathWarnings`가 경고 없이 끝나면, 사람 확인을 기다리지 않고 push하고 PR을 연다. PR은 글마다 한 번만 연다:
+- 4단계 검토(`fact-checker`·`content-reviewer`·`privacy-reviewer`)를 모두 통과하고 `hugo --gc --minify --printPathWarnings`가 경고 없이 끝나면, 사람 확인을 기다리지 않고 push하고 PR을 연다. PR은 글마다 한 번만 연다:
   ```bash
   git push -u origin post/<팀 별칭 소문자>-week-NN
   gh pr create --base main --head post/<팀 별칭 소문자>-week-NN --title "<팀 별칭> NN주차 수업 기록" --body-file <본문>
@@ -105,7 +105,7 @@ git commit -m "<팀 별칭> NN주차 수업 기록"
 
 로컬 미리 보기 서버(`hugo server`)는 띄우지 않는다. PR 주소만 알려 주고 기다린다. 사람은 PR 본문 「미리 보기」를 보고 고칠 점을 말하거나(이 세션이나 PR 댓글) PR을 머지한다. 머지하면 바로 발행된다.
 
-- 고칠 점이 나오면 같은 브랜치에서 고치고, `/draft-post` 9단계 끝의 기준대로 고친 범위만큼 다시 검토받는다. (문장 → `fact-checker`, 많이 고치면 윤문·`content-reviewer`까지, 사진·영상 → `privacy-reviewer`) 커밋한 뒤 7단계 2번대로 PR이 아직 열려 있는지 보고 push한다. 그 뒤 5단계처럼 「미리 보기」를 다시 만들어 `gh pr edit <번호> --body-file <본문>`으로 PR 본문을 바꾸고, 고친 곳을 PR 주소와 함께 알린다.
+- 고칠 점이 나오면 같은 브랜치에서 고치고, `.claude/references/post-review.md` 9단계 끝의 기준대로 고친 범위만큼 다시 검토받는다. (문장 → `fact-checker`, 많이 고치면 윤문·`content-reviewer`까지, 사진·영상 → `privacy-reviewer`) 커밋한 뒤 7단계 2번대로 PR이 아직 열려 있는지 보고 push한다. 그 뒤 5단계처럼 「미리 보기」를 다시 만들어 `gh pr edit <번호> --body-file <본문>`으로 PR 본문을 바꾸고, 고친 곳을 PR 주소와 함께 알린다.
 - 고친 커밋도 push하기 전에 `/security-audit` 가이드 모드를 다시 돌린다.
 
 ## 7. 머지와 발행 확인

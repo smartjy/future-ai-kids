@@ -25,7 +25,7 @@
 ## 글쓰기 규칙
 - 학생과 부모가 함께 읽는다. 해요체(「~했어요」)로, 따뜻하고 담백하게 쓴다. 과장하지 않는다.
 - 글의 중심은 학생들이 한 일이다. 강의 내용(이번 주 주제)은 2~4개 짧은 단락으로 큰 흐름만 쓰고, 슬라이드 예시(옛날 물건, 인물, 연도 등)를 늘어놓지 않는다. 학생과 어른이 함께 공감할 수 있는 말로 쓴다.
-- 메모에 학생별 이야기(누가 무엇을 했는지, 한 말, 있었던 일)가 없으면 초안을 쓰기 전에 사람에게 알린다. 없는 채로 쓰면 학생들 이야기가 빠진 글이 된다.
+- 메모에 학생별 이야기(누가 무엇을 했는지, 한 말, 있었던 일)가 없으면 개인별 이야기를 생략하고 PR 본문에 알린다.
 - `archetypes/posts/index.md` 구조를 유지한다: 이번 주 주제 → 오늘의 수업 흐름 → 팀별 섹션 → 숙제 → 다음 주 예고
 - 「학생들의 한마디」, 「숙제」, 「다음 주 예고」는 메모에 내용이 있을 때만 넣는다. 비어 있으면 섹션째 뺀다. (지어내지 않는다)
 - 첫 섹션 제목은 「이번 주 주제」라는 문구가 아니라 그 주 주제 자체로 쓴다. (예: `## AI 시대, 나는 어떤 일을 하게 될까?`) 글 제목(`title`)은 「N주차 · <그 주에 만든 것>」으로 두어 섹션 제목과 겹치지 않게 한다.
@@ -47,10 +47,10 @@
 
 ## 네이버 블로그 요약본
 > **지금은 중단.** 네이버 블로그는 운영하지 않는다. 사람이 다시 운영하자고 하기 전까지 `naver.md`를 쓰거나 고치지 않고, 네이버 관련 단계는 모두 건너뛴다. (`hugo new`가 만드는 빈 `naver.md`는 그대로 둔다)
-- 다시 운영할 때의 세부 규칙(요약본 형식, 링크, 이미지, 발행 순서)은 `.claude/skills/draft-post/naver.md`에 있다.
+- 다시 운영할 때의 세부 규칙(요약본 형식, 링크, 이미지, 발행 순서)은 `.claude/references/naver.md`에 있다.
 
 ## 주간 글쓰기 (/weekly-post)
-- 매주 글은 `/weekly-post [YYYY-MM-DD]`로 쓴다. 브랜치·PR·발행은 `.claude/commands/weekly-post.md`, 글을 쓰고 검토하는 단계는 `.claude/skills/draft-post/SKILL.md`, 게임 녹화는 `.claude/skills/record-game/SKILL.md`에 있다.
+- 매주 글은 `/weekly-post [YYYY-MM-DD]`로 쓴다. 브랜치·PR·발행은 `.claude/commands/weekly-post.md`, 글을 쓰고 검토하는 단계는 `.claude/references/post-review.md`, 게임 녹화는 `.claude/skills/record-game/SKILL.md`에 있다.
 - 브랜치는 `main`에서 `post/<팀 별칭 소문자>-week-NN`(예: `post/wanted-week-02`)으로 만든다.
 - 메모는 `notes/YYYY-MM-DD/` 폴더에 `class.md`(공통: 강의 주제, 수업 흐름, 다음 주 예고)와 팀마다 `<team-id>.md`(예: `team1.md`)로 둔다. 쉰 팀은 파일을 만들지 않는다. 미디어 원본은 `notes/YYYY-MM-DD/media/`에 두고 파일 이름 앞에 팀 id(공통이면 `class-`)를 붙인다. 메모 예시는 `notes.example/2026-10-24/`에 있다.
 - 실명과 가명의 대응은 `.private/roster.yaml`에만 둔다. 다른 파일(글, 주석, scratchpad, 커밋 메시지, PR 본문)에는 남기지 않는다.

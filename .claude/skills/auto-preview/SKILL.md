@@ -7,7 +7,7 @@ description: 수업 끝나고 30분 뒤 ai-class의 `after-class` 예약이 그 
 
 수업이 끝나고 30분 뒤, 그 수업의 기록 글을 PR까지 만들어 두고 사람에게 PR을 알린다. 사람은 PR 본문 「미리 보기」를 보고 고칠 점을 이 세션에 말하거나 PR을 머지한다.
 사람이 지켜보지 않는 상태에서 돈다. `AskUserQuestion`으로 묻지 않는다. 사람이 정해야 하는 일이 생기면 아래 「멈춰야 할 때」대로 멈추고 알린다.
-시작하기 전에 `AGENTS.md`, `.claude/commands/weekly-post.md`, `.claude/skills/draft-post/SKILL.md`, `.claude/skills/record-game/SKILL.md`를 읽고 따른다. 이 레포는 퍼블릭이다.
+시작하기 전에 `AGENTS.md`, `.claude/commands/weekly-post.md`, `.claude/references/post-review.md`, `.claude/skills/record-game/SKILL.md`를 읽고 따른다. 이 레포는 퍼블릭이다.
 
 인자: `YYYY-MM-DD <팀 별칭> [게임 출처]`를 주면 그 수업만 한다. 게임 출처는 ai-class `after-class`가 정해 넘기는 「아티팩트 <slug>」 또는 「파일 <경로>」(Codex 게임)다. 비어 있으면 지금 시각 기준으로 대상 수업을 찾는다(예약이 빠졌을 때 사람이 부르는 용도).
 
