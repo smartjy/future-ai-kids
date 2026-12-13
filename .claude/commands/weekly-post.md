@@ -1,7 +1,7 @@
 ---
 description: 수업 메모로 이번 주 기록 글을 쓰고, 검토를 통과하면 draft false로 PR을 열어 PR 본문에 글 미리 보기를 넣고, 머지 뒤 발행을 확인한다
 argument-hint: "[수업 날짜 YYYY-MM-DD]"
-allowed-tools: Read, Grep, Glob, Edit, Write, Skill, Agent, Bash(git status:*), Bash(git diff:*), Bash(git log:*), Bash(git branch:*), Bash(git switch:*), Bash(git checkout:*), Bash(git fetch:*), Bash(git pull:*), Bash(git add:*), Bash(git commit:*), Bash(git push:*), Bash(gh pr create:*), Bash(gh pr view:*), Bash(hugo:*), Bash(ls:*), Bash(cp:*), Bash(mkdir:*), Bash(file:*), Bash(ffprobe:*), Bash(./tools/privacy-check.sh:*), Bash(./tools/strip-metadata.sh:*), Bash(./tools/clip.sh:*), Bash(./tools/frames.sh:*), Bash(./tools/humanize-body.sh:*), Bash(gh run list:*)
+allowed-tools: Read, Grep, Glob, Edit, Write, Skill, Agent, Bash(git status:*), Bash(git diff:*), Bash(git log:*), Bash(git branch:*), Bash(git switch:*), Bash(git checkout:*), Bash(git fetch:*), Bash(git worktree:*), Bash(git pull:*), Bash(git add:*), Bash(git commit:*), Bash(git push:*), Bash(gh pr create:*), Bash(gh pr view:*), Bash(hugo:*), Bash(ls:*), Bash(cp:*), Bash(mkdir:*), Bash(file:*), Bash(ffprobe:*), Bash(./tools/privacy-check.sh:*), Bash(./tools/strip-metadata.sh:*), Bash(./tools/clip.sh:*), Bash(./tools/frames.sh:*), Bash(./tools/humanize-body.sh:*), Bash(gh run list:*)
 ---
 
 # /weekly-post — 주간 수업 기록 글쓰기
@@ -30,20 +30,23 @@ allowed-tools: Read, Grep, Glob, Edit, Write, Skill, Agent, Bash(git status:*), 
   - 그 주에 게임을 만들지 않았다고 사람이 확인한 팀만 영상 없이 쓴다. 그 사실은 PR 본문 「사용한 미디어」에 적는다.
   - 녹음 앱의 소리 파일(`audio.mp4` 등)은 영상이 아니다. 소리는 쓰지 않으므로 글에 넣지 않는다.
 
-주차는 팀별로 센다. `NN`은 `content/posts/*/index.md` 중 front matter `teams`에 그 팀이 들어간 글 수에 1을 더한 두 자리 번호다. (예: Doumy가 두 번 수업했으면 Doumy의 다음 글은 `03`) 한 글에 들어갈 팀들의 주차가 서로 다르면 멈추고 사람에게 묻는다. 지금까지는 팀별로 글·브랜치·PR을 나눴다. (예: 2026-11-07에 Bsil `week-01`과 Wanted `week-03`을 따로 냈다) 나누자고 하면 팀마다 2단계부터 따로 진행한다. 같은 날짜의 글 폴더가 이미 있으면 멈추고 사람에게 묻는다. 나눈 글은 같은 작업 폴더에서 하나씩 브랜치를 만들어 커밋한다. 아직 커밋하지 않은 다른 팀 글 폴더가 섞이지 않게 `git add`에는 그 글 폴더만 지정한다. 같은 날짜에 주차 번호까지 같아 폴더 이름이 겹치는 경우도 묻는다.
+주차는 팀별로 센다. `NN`은 `content/posts/*/index.md` 중 front matter `teams`에 그 팀이 들어간 글 수에 1을 더한 두 자리 번호다. (예: Doumy가 두 번 수업했으면 Doumy의 다음 글은 `03`) 한 글에 들어갈 팀들의 주차가 서로 다르면 멈추고 사람에게 묻는다. 지금까지는 팀별로 글·브랜치·PR을 나눴다. (예: 2026-11-07에 Bsil `week-01`과 Wanted `week-03`을 따로 냈다) 나누자고 하면 팀마다 2단계부터 따로 진행한다. 같은 날짜의 다른 팀 글이 있어도 팀마다 따로 낸다. 나눈 글은 팀마다 worktree를 따로 만들어(2단계) 그 안에서 커밋한다. 같은 날짜에 주차 번호까지 같아 폴더 이름이 겹치는 경우만 멈추고 묻는다.
 
 `notes/`와 `.private/`는 `.gitignore` 대상이다. 메모 내용을 레포의 다른 파일로 옮겨 적지 않는다.
 
 ## 2. 브랜치 만들기
 
+메인 작업 폴더는 `main`에 두고 브랜치를 바꾸지 않는다(예약 작업도 이 폴더를 읽는다). 글은 worktree에서 쓴다.
+
 ```bash
-git switch main
-git pull --ff-only
-git switch -c post/<팀 별칭 소문자>-week-NN   # 예: post/wanted-week-02
+/usr/bin/lockf -t 120 ~/.class-git.lock git fetch origin main   # 예약(auto-preview)에서는 run.sh가 받아 두니 하지 않는다
+git worktree add ../../_workspace/future-ai-kids/post-<팀 별칭 소문자>-week-NN -b post/<팀 별칭 소문자>-week-NN origin/main   # 예: post/wanted-week-02
+cd ../../_workspace/future-ai-kids/post-<팀 별칭 소문자>-week-NN
 ```
 
-- 작업 트리에 커밋하지 않은 변경이 있으면 멈추고 사람에게 묻는다.
-- `main`에서는 절대 커밋하지 않는다. 이후 모든 커밋은 이 브랜치에서 한다.
+- 메인 작업 폴더에 커밋하지 않은 변경이 있으면 멈추고 사람에게 묻는다.
+- `main`에서는 절대 커밋하지 않는다. 이후 모든 커밋은 이 worktree의 브랜치에서 한다. `notes/<날짜>/`(git 제외)도 이 worktree 안에 둔다. `tools/privacy-check.sh`는 worktree에서도 메인 작업 폴더의 `.private/`를 읽는다.
+- PR이 머지되면 `git worktree remove`로 지우고 로컬 브랜치도 지운다.
 
 ## 3. 글 폴더 만들기
 

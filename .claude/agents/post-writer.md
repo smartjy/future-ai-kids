@@ -33,7 +33,7 @@ model: opus
   ```sh
   hugo new content posts/YYYY-MM-DD-week-NN
   ```
-- `data/teams.yaml`에서 참여 팀의 `name`(별칭)과 `emoji`를, `.private/roster.yaml`에서 팀 `id`별 학생 가명을 확인한다. 명단 파일이 없으면 멈추고 보고한다. 메모에 `teams.yaml`에 없는 팀이 나오면 멈추고 보고한다.
+- `data/teams.yaml`에서 참여 팀의 `name`(별칭)과 `emoji`를, `.private/roster.yaml`(메인 작업 폴더에만 있다. worktree에서는 `bash -c '. tools/private-path.sh; private_path roster.yaml'`가 알려 주는 경로를 읽고, 복사하지 않는다)에서 팀 `id`별 학생 가명을 확인한다. 명단 파일이 없으면 멈추고 보고한다. 메모에 `teams.yaml`에 없는 팀이 나오면 멈추고 보고한다.
 - 기존 글(`content/posts/*/index.md`) 하나를 읽고 톤과 형식을 맞춘다.
 
 ## 2. 본문 (`index.md`)
