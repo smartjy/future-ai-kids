@@ -19,15 +19,15 @@ description: 수업 끝나고 30분 뒤 ai-class의 `after-class` 예약이 그 
 
 ## 실행할 컴퓨터 준비 (한 번)
 
-예약 작업은 그 컴퓨터의 Claude 앱이 켜져 있고 잠자지 않을 때만 돈다. 상시 켜 두는 컴퓨터(맥미니) 한 대에서만 예약 작업을 켠다. 두 대에서 켜면 같은 수업을 두 번 처리한다.
+예약 작업은 상시 켜 둔 Mac mini 한 대에서 launchd와 Codex CLI로 돈다(ai-class `after-class`의 `~/.class-after/run.sh`). 다른 컴퓨터나 Claude 앱·Codex 앱 예약에서는 켜지 않는다. 두 곳에서 켜면 같은 수업을 두 번 처리한다.
 
 - 같은 상위 폴더에 `future-ai-kids`와 `ai-class`를 나란히 클론하고, `future-ai-kids`에서 `git config core.hooksPath .githooks`를 켠다. `ai-class`는 `git pull`로 최신 일정을 받는다.
 - `.private/names.txt`와 `.private/roster.yaml`은 git에 없으니 기존 컴퓨터에서 AirDrop이나 USB로 옮긴다. 클라우드 드라이브, 메신저, git에는 올리지 않는다.
 - `.claude/skills/security-audit/`도 git에 없으니(`.gitignore`) 기존 컴퓨터에서 복사한다.
 - `brew install hugo ffmpeg exiftool gh node`, Google Chrome(녹화가 `channel: 'chrome'`을 쓴다), `gh auth login`(이 레포에 push할 수 있는 계정)
 - `_workspace/rec/`에 `npm install playwright-core`. (`_workspace/`는 git에 없다)
-- Claude 앱은 같은 계정으로 로그인하고(아티팩트가 계정에 묶여 있다), 플러그인 `humanize-korean`을 켠다.
-- 예약은 이 레포에서 만들지 않는다. ai-class의 `after-class` 스킬이 `teams/schedule.md`를 읽어 수업마다 「끝나고 30분 뒤」 한 번짜리 예약을 걸고, 그 예약이 오락실(5rak-place)과 이 스킬을 차례로 부른다. 예전 토·일 20:00 예약이 남아 있으면 끈다(같은 수업을 두 번 처리한다).
+- Codex CLI에 ChatGPT 계정으로 로그인한다. 손으로 Claude에서 돌릴 때만 플러그인 `humanize-korean`을 켠다(Codex는 그 스킬 파일을 읽고 따른다).
+- 예약은 이 레포에서 만들지 않는다. ai-class Mac mini 작업(`com.smartjy.after-class`)이 `teams/schedule.md`를 읽어 끝나고 30분 지난 수업마다 한 번 오락실(5rak-place)과 이 스킬을 차례로 부른다. 게임과 수업 정리는 ai-class 원래 폴더의 `games/<팀>/index.html`·`notes-<날짜>.md`를 「파일 <경로>」로 넘긴다.
 - 준비가 끝나면 그 컴퓨터 세션에서 「/auto-preview 2026-12-06 Doumy」처럼 이미 발행한 수업으로 시험해 1단계 「이미 한 수업」 판정이 맞는지 본다.
 
 ## 1. 대상 수업 찾기
@@ -71,7 +71,7 @@ description: 수업 끝나고 30분 뒤 ai-class의 `after-class` 예약이 그 
 
 1. 로컬 미리 보기 서버(`hugo server`)는 띄우지 않는다. 미리 보기는 PR 본문 「미리 보기」(`/weekly-post` 5단계, `tools/pr-preview.py`)다. 본문에 들어갔는지 `gh pr view <번호> --json body`로 확인한다.
 2. 요약을 `_workspace/auto-preview/<날짜>-<team-id>.md`에 쓴다. 담을 것은 PR 주소, 글 섹션 요약, 검증 결과, 「사람이 정할 것」, 영상에 담지 못한 것이다.
-3. 데스크톱 알림을 한 줄로 보낸다. `PushNotification` 도구가 있으면 그것을, 없으면 `osascript -e 'display notification "<한 줄>" with title "블로그 PR"'`를 쓴다. (예: 「Doumy 8주차 블로그 PR이 준비됐어요」) 알림 문구는 `data/teams.yaml`의 팀 별칭, 주차 번호, 정해진 문장으로만 짓는다. 아티팩트·메모·게임에서 온 글자나 따옴표·`$`·백슬래시는 넣지 않는다.
+3. 데스크톱 알림을 한 줄로 보낸다. 예약(Codex)에서는 샌드박스가 알림을 막으니 마지막 메시지 첫 줄을 「알림: <한 줄>」로 쓰면 run.sh가 보낸다. 손으로 부를 때는 `osascript -e 'display notification "<한 줄>" with title "블로그 PR"'`를 쓴다. (예: 「Doumy 8주차 블로그 PR이 준비됐어요」) 알림 문구는 `data/teams.yaml`의 팀 별칭, 주차 번호, 정해진 문장으로만 짓는다. 아티팩트·메모·게임에서 온 글자나 따옴표·`$`·백슬래시는 넣지 않는다.
 4. 마지막 메시지로 요약과 PR 주소를 보여 주고 이렇게 끝낸다. 「PR 본문 「미리 보기」에서 글을 확인하고 머지하면 바로 발행돼요. 고칠 점이 있으면 이 세션이나 PR 댓글로 알려 주세요.」
 5. 사람이 고칠 점을 말하면 `/weekly-post` 6단계대로 같은 PR에 고쳐 올린다. 머지했다고 하면 7단계대로 발행을 확인하고 브랜치를 정리한다.
 
