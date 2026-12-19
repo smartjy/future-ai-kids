@@ -71,3 +71,7 @@ menu:
       name: 검색
       url: search/
       weight: 40
+    - identifier: quiz
+      name: 퀴즈
+      url: quiz/
+      weight: 13

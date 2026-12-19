@@ -69,6 +69,21 @@ if [ "$HAS_DATA" -eq 0 ] && [ -d data ]; then
   TEXT_PATHS+=("data")
 fi
 
+# 승인한 퀴즈 질문의 경로와 내용을 로컬 및 CI에서 확인한다.
+if ! awk 'NF != 2 || $2 != sprintf("content/quiz/2026-12-19/%02d.mp3", NR) { bad=1 }
+           END { exit (bad || NR != 16) }' tools/quiz-audio.sha256 ||
+   ! shasum -a 256 -c tools/quiz-audio.sha256 >/dev/null; then
+  fail "content/quiz" "승인된 퀴즈 음성이 없거나 달라짐" "질문 음성과 경로를 다시 검토하기"
+fi
+if [ -d content/quiz ]; then
+  while IFS= read -r -d '' track; do
+    case "$track" in
+      content/quiz/2026-12-19/0[1-9].mp3 | content/quiz/2026-12-19/1[0-6].mp3) ;;
+      *) fail "$track" "미승인 퀴즈 음성" "검토된 질문 낭독만 넣기" ;;
+    esac
+  done < <(find content/quiz -iname '*.mp3' -print0)
+fi
+
 # ── 1. 금지어 ──
 if [ ! -e "$NAMES_FILE" ]; then
   if private_skip_ok; then

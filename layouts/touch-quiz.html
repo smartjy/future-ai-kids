@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#8dd7ff">
+<title>{{ .Title }} · 12월 19일 | {{ site.Title }}</title>
+<meta name="description" content="{{ .Summary }}">
+{{ with .Resources.GetMatch "cover.png" }}<meta property="og:image" content="{{ .Permalink }}">{{ end }}
+{{ $style := resources.Get "quiz/play.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $style.RelPermalink }}">
+</head>
+<body>
+<div id="world" aria-hidden="true"></div>
+<div class="stage">
+  <header><a id="brand" href="{{ site.Home.RelPermalink }}">Future AI Kids</a>
+    <button id="speaker" aria-pressed="true" aria-label="문제 읽기"></button>
+  </header>
+  <main id="game"><noscript>브라우저에서 자바스크립트를 켜면 퀴즈를 풀 수 있어요.</noscript></main>
+  <footer>2026. 12. 19. <i></i> AI 내레이터</footer>
+</div>
+<script id="bank" type="application/json">{{ .Params.questions | jsonify | safeJS }}</script>
+{{ range .Resources.Match "2026-12-19/*.mp3" }}{{ .Publish }}{{ end }}
+{{ $bundle := slice (resources.Get "quiz/art.js") (resources.Get "quiz/play.js") | resources.Concat "quiz/app.js" | minify | fingerprint }}
+<script src="{{ $bundle.RelPermalink }}" defer></script>
+</body>
+</html>
