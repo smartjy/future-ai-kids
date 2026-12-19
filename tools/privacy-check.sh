@@ -153,13 +153,17 @@ if [ -s "$MEDIA_FILES" ]; then
         if [ -n "${PRIVACY_STAGED_ROOT:-}" ]; then
           path="${path#"$PRIVACY_STAGED_ROOT"/}"
         fi
-        if [ "$path" = "content/videos/news-2026-12-19.mp4" ]; then
-          expected="dd62a337e0fdbac5ea6ac1747d92a0abfa1eb793b4d867f20854b0a11fca60a0"
+        expected=""
+        case "$path" in
+          content/videos/news-2026-12-19.mp4) expected="dd62a337e0fdbac5ea6ac1747d92a0abfa1eb793b4d867f20854b0a11fca60a0" ;;
+          content/videos/theory-2026-12-19.mp4) expected="e3c866dbf62e8e2697e1392ad45768de98f2cf23167c55a34abb1ea2eb77cee0" ;;
+        esac
+        if [ -n "$expected" ]; then
           digest="$(shasum -a 256 < "$f" | cut -d' ' -f1)"
           if [ "$digest" = "$expected" ]; then
             reviewed=1
           else
-            fail "$f" "승인된 뉴스 영상과 파일이 다름" "음성·영상과 개인정보를 다시 검토하기"
+            fail "$f" "승인된 수업 영상과 파일이 다름" "음성·영상과 개인정보를 다시 검토하기"
           fi
         fi
         if [ "$reviewed" -eq 0 ] && [ "$size" -gt "$VIDEO_LIMIT" ]; then

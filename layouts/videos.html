@@ -1,46 +1,81 @@
 {{ define "main" }}
 <div class="fk-videos">
   <h1>{{ .Title }}</h1>
-  {{ range .Params.episodes }}
-    {{ $episode := . }}
-    {{ $film := $.Resources.GetMatch .video }}
-    {{ $poster := $.Resources.GetMatch .poster }}
-    <article class="fk-film" id="{{ .id }}" aria-labelledby="{{ .id }}-title">
-      <header>
-        <h2 id="{{ .id }}-title">{{ .title }}</h2>
-        <p><time datetime="{{ .date }}">{{ time.Format "2006. 1. 2." .date }}</time> · {{ .duration }}</p>
-      </header>
-      <video controls playsinline preload="none" width="1920" height="1080"
-             aria-labelledby="{{ .id }}-title" poster="{{ $poster.RelPermalink }}" src="{{ $film.RelPermalink }}">
-        <a href="{{ $film.RelPermalink }}">영상 파일 열기</a>
-      </video>
-      <div class="fk-film-info">
-        <span>AI 내레이터 · 한글 자막</span>
-        <a href="{{ $film.RelPermalink }}" download>영상 내려받기</a>
-      </div>
-      <h3>어떤 소식이 궁금해요?</h3>
-      <p>제목을 누르면 그 장면부터 시작해요. 숫자가 나오면 5초 동안 내 생각을 말해 봐요.</p>
-      <ol>
-        {{ range .chapters }}
-        <li>
-          <a class="fk-seek" id="{{ $episode.id }}-{{ .id }}" data-start="{{ .start }}"
-             href="{{ $film.RelPermalink }}#t={{ .start }}">
-            <span>{{ .time }}</span>{{ .title }}
-          </a>
-          <a class="fk-source" href="{{ .url }}" target="_blank" rel="noopener noreferrer"
-             aria-label="{{ .title }} 원문 보기 · {{ .source }} (새 창)">원문 ↗</a>
-        </li>
+  {{ range sort .Params.days "date" "desc" }}
+    {{ $day := . }}
+    {{ $date := time.Format "2006년 1월 2일" .date }}
+    <section class="fk-day" id="day-{{ .date }}" aria-labelledby="date-{{ .date }}">
+      <h2 id="date-{{ .date }}"><time datetime="{{ .date }}">{{ $date }}</time></h2>
+      <nav class="fk-topics" aria-label="{{ $date }} 수업">
+        {{ with .news }}<a href="{{ $.RelPermalink }}#{{ .id }}">뉴스</a>{{ end }}
+        {{ with .quiz }}{{ with site.GetPage . }}
+          {{ if eq (.Date.Format "2006-01-02") $day.date }}<a href="{{ .RelPermalink }}">퀴즈</a>{{ end }}
+        {{ end }}{{ end }}
+        {{ with .theory }}<a href="{{ $.RelPermalink }}#{{ .id }}">이론</a>{{ end }}
+        {{ range .summaries }}<a href="{{ $.RelPermalink }}#{{ .id }}-{{ $day.date }}">{{ .team }} 정리</a>{{ end }}
+      </nav>
+      {{ range $kind := slice "news" "theory" }}
+        {{ with index $day $kind }}
+          {{ $episode := . }}
+          {{ $film := $.Resources.GetMatch .video }}
+          {{ $poster := $.Resources.GetMatch .poster }}
+          <article class="fk-film" id="{{ .id }}" aria-labelledby="{{ .id }}-title">
+            <header>
+              <h3 id="{{ .id }}-title">{{ .title }}</h3>
+              <p>{{ .duration }}</p>
+            </header>
+            <video controls playsinline preload="none" width="1920" height="1080"
+                   aria-labelledby="{{ .id }}-title" poster="{{ $poster.RelPermalink }}" src="{{ $film.RelPermalink }}">
+              <a href="{{ $film.RelPermalink }}">영상 파일 열기</a>
+            </video>
+            <div class="fk-film-info">
+              <span>AI 내레이터 · 한글 자막</span>
+              <a href="{{ $film.RelPermalink }}" download>영상 내려받기</a>
+            </div>
+            {{ if eq $kind "news" }}
+              <h4>어떤 소식이 궁금해요?</h4>
+              <p>제목을 누르면 그 장면부터 시작해요. 숫자가 나오면 5초 동안 내 생각을 말해 봐요.</p>
+            {{ else }}
+              <h4>{{ .question }}</h4>
+              <p>{{ .intro }}</p>
+            {{ end }}
+            <ol>
+              {{ range .chapters }}
+              <li>
+                <a class="fk-seek" id="{{ $episode.id }}-{{ .id }}" data-start="{{ .start }}"
+                   href="{{ $film.RelPermalink }}#t={{ .start }}">
+                  <span>{{ .time }}</span>{{ .title }}
+                </a>
+                {{ if .url }}<a class="fk-source" href="{{ .url }}" target="_blank" rel="noopener noreferrer"
+                   aria-label="{{ .title }} 원문 보기 · {{ .source }} (새 창)">원문 ↗</a>{{ end }}
+              </li>
+              {{ end }}
+            </ol>
+            <p class="fk-film-links">
+              {{ with .qr }}<a data-start="{{ . }}" href="{{ $film.RelPermalink }}#t={{ . }}">원문 QR 보기</a>{{ end }}
+              {{ range $day.summaries }}<a href="{{ $.RelPermalink }}#{{ .id }}-{{ $day.date }}">{{ .team }} 정리 →</a>{{ end }}
+            </p>
+            <details>
+              <summary>해설을 글로 읽기</summary>
+              {{ range .transcript }}<p>{{ . }}</p>{{ end }}
+            </details>
+          </article>
         {{ end }}
-      </ol>
-      <p class="fk-film-links">
-        <a data-start="{{ .qr }}" href="{{ $film.RelPermalink }}#t={{ .qr }}">원문 QR 보기</a>
-        <a href="{{ relref $ .lesson }}">이날의 수업 기록 →</a>
-      </p>
-      <details>
-        <summary>해설을 글로 읽기</summary>
-        {{ range .transcript }}<p>{{ . }}</p>{{ end }}
-      </details>
-    </article>
+      {{ end }}
+      {{ range .summaries }}
+        {{ $post := site.GetPage .post }}
+        {{ $id := printf "%s-%s" .id $day.date }}
+        <article class="fk-film fk-summary" id="{{ $id }}" aria-labelledby="{{ $id }}-title">
+          <header><h3 id="{{ $id }}-title">{{ .title }}</h3></header>
+          <video controls muted playsinline preload="none" aria-label="{{ .caption }}"
+                 poster="{{ ($post.Resources.GetMatch .poster).RelPermalink }}"
+                 src="{{ ($post.Resources.GetMatch .clip).RelPermalink }}"></video>
+          <div class="fk-film-info"><span>{{ .caption }} · 무음</span></div>
+          <ul>{{ range .highlights }}<li>{{ . }}</li>{{ end }}</ul>
+          <a href="{{ $post.RelPermalink }}">{{ .team }} 수업 기록 읽기 →</a>
+        </article>
+      {{ end }}
+    </section>
   {{ end }}
 </div>
 {{ $js := resources.Get "js/videos.js" | minify | fingerprint }}
