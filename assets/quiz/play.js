@@ -4,7 +4,7 @@ const speaker=document.getElementById('speaker')
 const brand=document.getElementById('brand')
 const embed=document.getElementById('embedded-audio')
 const files=embed ? JSON.parse(embed.textContent) :
-  bank.map((_,i)=>new URL('2026-12-19/'+String(i+1).padStart(2,'0')+'.mp3',document.baseURI).href)
+  bank.map((_,i)=>new URL(game.dataset.date+'/'+String(i+1).padStart(2,'0')+'.mp3',document.baseURI).href)
 let sound=true, current=-1, pos=0, order=[], missed=new Set(), practice=false, locked=false
 let ticket=0, context, active, fallback=new Audio()
 const cache=new Map()
