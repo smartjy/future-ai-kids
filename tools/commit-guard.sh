@@ -179,7 +179,7 @@ check_staged() {
   done < "$TMP/files"
   if [ -s "$TMP/media" ]; then
     # GPS·크기·오디오 (스테이지된 사본을 검사하고, 출력의 임시 경로를 원래 경로로 바꾼다)
-    if ! PRIVACY_NAMES_FILE=/dev/null tools/privacy-check.sh "$TMP/staged" > "$TMP/pc-out" 2>&1; then
+    if ! PRIVACY_NAMES_FILE=/dev/null PRIVACY_STAGED_ROOT="$TMP/staged" tools/privacy-check.sh "$TMP/staged" > "$TMP/pc-out" 2>&1; then
       sed "s#$TMP/staged/##g" "$TMP/pc-out" | grep -v '^ℹ️' || true
       FAIL_COUNT=$((FAIL_COUNT + 1))
     fi

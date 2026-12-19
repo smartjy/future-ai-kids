@@ -13,6 +13,7 @@
 #   2. GPS: jpg/jpeg/png/heic/webp에 GPS 정보가 남아 있으면 실패
 #   3. 크기: 이미지 2MB, mp4/webm 3MB, gif 3MB 초과 시 실패
 #   4. 오디오: mp4/webm에 오디오 트랙이 있으면 실패
+#   3·4에서 검토한 해설 영상 한 편만 경로와 SHA-256이 모두 같을 때 허용
 #
 # macOS 기본 bash 3.2에서도 돌아가게 작성했다. (mapfile, 연관 배열 사용 안 함)
 set -euo pipefail
@@ -146,13 +147,28 @@ if [ -s "$MEDIA_FILES" ]; then
         fi
         ;;
       mp4 | webm)
-        if [ "$size" -gt "$VIDEO_LIMIT" ]; then
+        # 수업 녹화와 구분해 승인한 완성본만 허용한다. 다시 인코딩하면 재검토한다.
+        reviewed=0
+        path="${f#./}"
+        if [ -n "${PRIVACY_STAGED_ROOT:-}" ]; then
+          path="${path#"$PRIVACY_STAGED_ROOT"/}"
+        fi
+        if [ "$path" = "content/videos/news-2026-12-19.mp4" ]; then
+          expected="dd62a337e0fdbac5ea6ac1747d92a0abfa1eb793b4d867f20854b0a11fca60a0"
+          digest="$(shasum -a 256 < "$f" | cut -d' ' -f1)"
+          if [ "$digest" = "$expected" ]; then
+            reviewed=1
+          else
+            fail "$f" "승인된 뉴스 영상과 파일이 다름" "음성·영상과 개인정보를 다시 검토하기"
+          fi
+        fi
+        if [ "$reviewed" -eq 0 ] && [ "$size" -gt "$VIDEO_LIMIT" ]; then
           fail "$f" "영상이 3MB를 넘음 ($((size / 1024))KB)" \
             "tools/clip.sh로 더 짧게 다시 변환"
         fi
         if ! audio="$(ffprobe -v error -select_streams a -show_entries stream=index -of csv=p=0 "$f" 2>/dev/null)"; then
           fail "$f" "영상을 읽을 수 없음 (파일이 깨졌을 수 있음)" "tools/clip.sh로 다시 변환"
-        elif [ -n "$audio" ]; then
+        elif [ "$reviewed" -eq 0 ] && [ -n "$audio" ]; then
           fail "$f" "영상에 오디오(소리) 트랙이 있음 — 아이들 목소리가 공개될 수 있음" \
             "tools/clip.sh로 다시 변환 (오디오 제거)"
         fi

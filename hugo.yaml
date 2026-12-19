@@ -55,6 +55,10 @@ menu:
       name: 글
       url: posts/
       weight: 10
+    - identifier: videos
+      name: 영상
+      url: videos/
+      weight: 12
     - identifier: calendar
       name: 달력
       url: calendar/
