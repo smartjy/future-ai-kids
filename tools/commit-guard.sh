@@ -117,6 +117,12 @@ check_staged() {
           *.example) ;;
           *) fail "$f" "환경 변수 파일(비밀 정보)은 커밋하지 않음" "git restore --staged \"$f\"" ;;
         esac ;;
+      content/quiz/2026-12-19/0[1-9].mp3 | content/quiz/2026-12-19/1[0-6].mp3)
+        # 파일명이 같아도 검토한 질문 음성과 바이트 단위로 일치해야 한다.
+        sha="$(git show ":$f" | shasum -a 256 | cut -d' ' -f1)"
+        if ! git show :tools/quiz-audio.sha256 | grep -Fx -- "$sha  $f" >/dev/null; then
+          fail "$f" "검토한 퀴즈 낭독과 다름" "질문 음성을 다시 검토하기"
+        fi ;;
       *.mov | *.mkv | *.avi | *.m4a | *.wav | *.mp3 | *.aac | *.heic | *.zip | *.7z | *.tar | *.tgz | *.gz)
         fail "$f" "원본 영상·음성·사진(HEIC)이나 압축 파일은 커밋하지 않음" \
           "git restore --staged \"$f\" 후 영상은 tools/clip.sh, 사진은 jpg로 바꾸고 tools/strip-metadata.sh" ;;

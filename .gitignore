@@ -13,6 +13,9 @@ _workspace/
 *.m4a
 *.wav
 *.mp3
+# 승인된 문제 낭독만 추적한다. 실제 내용은 tools/quiz-audio.sha256으로 확인한다.
+!content/quiz/2026-12-19/0[1-9].mp3
+!content/quiz/2026-12-19/1[0-6].mp3
 *.m4v
 *.M4V
 *.MP4
