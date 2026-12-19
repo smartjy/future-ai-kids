@@ -20,6 +20,7 @@ _workspace/
 !content/posts/**/*.mp4
 !content/videos/news-2026-12-19.mp4
 !content/videos/theory-2026-12-19.mp4
+!content/videos/wanted-2026-12-19.mp4
 # 휴대폰 사진 원본·편집 정보 (글에는 tools/strip-metadata.sh를 거친 jpg/png만 넣는다)
 *.heic
 *.HEIC

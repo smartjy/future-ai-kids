@@ -46,9 +46,8 @@
 .fk-topics { display: flex; flex-wrap: wrap; column-gap: clamp(14px, 5vw, 32px); border-bottom: 1px solid var(--fk-line); margin-top: 8px; }
 .fk-topics a { padding: 12px 0 10px; font-weight: 650; border-bottom: 3px solid transparent; color: var(--fk-muted); }
 .fk-topics a[aria-current], .fk-topics a:hover { color: var(--fk-ink); border-color: var(--fk-yellow); }
-.fk-summary video { aspect-ratio: 720/314; }
 .fk-summary ul { padding-inline-start: 1.2em; margin: 22px 0; }
-.fk-summary li { margin: 9px 0; line-height: 1.65; }
+.fk-summary ul li { margin: 9px 0; line-height: 1.65; }
 @media (max-width: 420px) {
     .fk-topics a { font-size: .95rem; }
     .fk-film h3 { font-size: 1.22rem; }

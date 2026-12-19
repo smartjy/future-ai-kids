@@ -156,6 +156,7 @@ if [ -s "$MEDIA_FILES" ]; then
         expected=""
         case "$path" in
           content/videos/news-2026-12-19.mp4) expected="dd62a337e0fdbac5ea6ac1747d92a0abfa1eb793b4d867f20854b0a11fca60a0" ;;
+          content/videos/wanted-2026-12-19.mp4) expected="deead507799944c800c35ced573657b3705a0b4b382e2121741c659a7b50448d" ;;
           content/videos/theory-2026-12-19.mp4) expected="e3c866dbf62e8e2697e1392ad45768de98f2cf23167c55a34abb1ea2eb77cee0" ;;
         esac
         if [ -n "$expected" ]; then

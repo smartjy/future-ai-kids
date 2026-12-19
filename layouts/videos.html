@@ -14,25 +14,28 @@
         {{ with .theory }}<a href="{{ $.RelPermalink }}#{{ .id }}">이론</a>{{ end }}
         {{ range .summaries }}<a href="{{ $.RelPermalink }}#{{ .id }}-{{ $day.date }}">{{ .team }} 정리</a>{{ end }}
       </nav>
-      {{ range $kind := slice "news" "theory" }}
-        {{ with index $day $kind }}
-          {{ $episode := . }}
+      {{ $films := slice .news .theory }}
+      {{ range .summaries }}{{ $films = $films | append . }}{{ end }}
+      {{ range $films }}
+        {{ with . }}
+          {{ $id := .id }}
+          {{ if .team }}{{ $id = printf "%s-%s" .id $day.date }}{{ end }}
           {{ $film := $.Resources.GetMatch .video }}
           {{ $poster := $.Resources.GetMatch .poster }}
-          <article class="fk-film" id="{{ .id }}" aria-labelledby="{{ .id }}-title">
+          <article class="fk-film{{ if .team }} fk-summary{{ end }}" id="{{ $id }}" aria-labelledby="{{ $id }}-title">
             <header>
-              <h3 id="{{ .id }}-title">{{ .title }}</h3>
+              <h3 id="{{ $id }}-title">{{ .title }}</h3>
               <p>{{ .duration }}</p>
             </header>
             <video controls playsinline preload="none" width="1920" height="1080"
-                   aria-labelledby="{{ .id }}-title" poster="{{ $poster.RelPermalink }}" src="{{ $film.RelPermalink }}">
+                   aria-labelledby="{{ $id }}-title" poster="{{ $poster.RelPermalink }}" src="{{ $film.RelPermalink }}">
               <a href="{{ $film.RelPermalink }}">영상 파일 열기</a>
             </video>
             <div class="fk-film-info">
               <span>AI 내레이터 · 한글 자막</span>
               <a href="{{ $film.RelPermalink }}" download>영상 내려받기</a>
             </div>
-            {{ if eq $kind "news" }}
+            {{ if .qr }}
               <h4>어떤 소식이 궁금해요?</h4>
               <p>제목을 누르면 그 장면부터 시작해요. 숫자가 나오면 5초 동안 내 생각을 말해 봐요.</p>
             {{ else }}
@@ -42,7 +45,7 @@
             <ol>
               {{ range .chapters }}
               <li>
-                <a class="fk-seek" id="{{ $episode.id }}-{{ .id }}" data-start="{{ .start }}"
+                <a class="fk-seek" id="{{ $id }}-{{ .id }}" data-start="{{ .start }}"
                    href="{{ $film.RelPermalink }}#t={{ .start }}">
                   <span>{{ .time }}</span>{{ .title }}
                 </a>
@@ -51,29 +54,21 @@
               </li>
               {{ end }}
             </ol>
-            <p class="fk-film-links">
-              {{ with .qr }}<a data-start="{{ . }}" href="{{ $film.RelPermalink }}#t={{ . }}">원문 QR 보기</a>{{ end }}
-              {{ range $day.summaries }}<a href="{{ $.RelPermalink }}#{{ .id }}-{{ $day.date }}">{{ .team }} 정리 →</a>{{ end }}
-            </p>
+            {{ if .team }}
+              <ul>{{ range .highlights }}<li>{{ . }}</li>{{ end }}</ul>
+              <a href="{{ (site.GetPage .post).RelPermalink }}">{{ .team }} 수업 기록 읽기 →</a>
+            {{ else }}
+              <p class="fk-film-links">
+                {{ with .qr }}<a data-start="{{ . }}" href="{{ $film.RelPermalink }}#t={{ . }}">원문 QR 보기</a>{{ end }}
+                {{ range $day.summaries }}<a href="{{ $.RelPermalink }}#{{ .id }}-{{ $day.date }}">{{ .team }} 정리 →</a>{{ end }}
+              </p>
+            {{ end }}
             <details>
               <summary>해설을 글로 읽기</summary>
               {{ range .transcript }}<p>{{ . }}</p>{{ end }}
             </details>
           </article>
         {{ end }}
-      {{ end }}
-      {{ range .summaries }}
-        {{ $post := site.GetPage .post }}
-        {{ $id := printf "%s-%s" .id $day.date }}
-        <article class="fk-film fk-summary" id="{{ $id }}" aria-labelledby="{{ $id }}-title">
-          <header><h3 id="{{ $id }}-title">{{ .title }}</h3></header>
-          <video controls muted playsinline preload="none" aria-label="{{ .caption }}"
-                 poster="{{ ($post.Resources.GetMatch .poster).RelPermalink }}"
-                 src="{{ ($post.Resources.GetMatch .clip).RelPermalink }}"></video>
-          <div class="fk-film-info"><span>{{ .caption }} · 무음</span></div>
-          <ul>{{ range .highlights }}<li>{{ . }}</li>{{ end }}</ul>
-          <a href="{{ $post.RelPermalink }}">{{ .team }} 수업 기록 읽기 →</a>
-        </article>
       {{ end }}
     </section>
   {{ end }}
