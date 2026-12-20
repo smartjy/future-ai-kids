@@ -29,8 +29,8 @@
 - `archetypes/posts/index.md` 구조를 유지한다: 이번 주 주제 → 오늘의 수업 흐름 → 팀별 섹션 → 숙제 → 다음 주 예고
 - 「학생들의 한마디」, 「숙제」, 「다음 주 예고」는 메모에 내용이 있을 때만 넣는다. 비어 있으면 섹션째 뺀다. (지어내지 않는다)
 - 첫 섹션 제목은 「이번 주 주제」라는 문구가 아니라 그 주 주제 자체로 쓴다. (예: `## AI 시대, 나는 어떤 일을 하게 될까?`) 글 제목(`title`)은 「N주차 · <그 주에 만든 것>」으로 두어 섹션 제목과 겹치지 않게 한다.
-- 수업 날짜 하나에 글 하나, 그날 참여한 팀을 모두 한 글에 담는다. 쉰 팀은 섹션과 front matter `teams`에서 뺀다. 팀별 주차가 달라 사람이 나누기로 하면 팀마다 글·브랜치·PR을 따로 낸다.
-- 주차는 팀별로 센다. `NN`은 `content/posts/*/index.md` 중 front matter `teams`에 그 팀이 들어간 글 수에 1을 더한 두 자리 번호다. (예: Doumy가 두 번 수업했으면 Doumy의 다음 글은 `03`) 한 글에 들어갈 팀들의 주차가 서로 다르면 멈추고 사람에게 묻는다. 제목의 「N주차」와 폴더의 `week-NN`도 이 번호를 쓴다. 날짜가 달라 폴더 이름은 겹치지 않는다.
+- 예약 실행은 같은 날짜에도 팀마다 글·브랜치·PR을 따로 만든다. 수동 작성에서도 함께 쓰라는 요청이 있을 때만 참여한 팀을 한 글에 담는다. 쉰 팀은 섹션과 front matter `teams`에서 뺀다.
+- 주차는 팀별로 센다. `NN`은 `content/posts/*/index.md` 중 front matter `teams`에 그 팀이 들어간 글 수에 1을 더한 두 자리 번호다. (예: Doumy가 두 번 수업했으면 Doumy의 다음 글은 `03`) 한 글에 들어갈 팀들의 주차가 서로 다르면 멈추고 사람에게 묻는다. 제목의 「N주차」와 폴더의 `week-NN`도 이 번호를 쓴다. 같은 날짜와 주차로 다른 팀의 폴더와 겹치면 덮어쓰지 않고 멈춰 알린다.
 - 팀 이름은 `data/teams.yaml`의 별칭(`name`)만 쓴다.
 - 팀이 별칭을 바꾸면 `data/teams.yaml`의 `name`, 지난 글의 front matter `teams`·`made` 키·본문 속 별칭(조사도 맞춘다), `.claude/` 문서의 예시를 함께 고친다. `naver.md`는 네이버 중단 중이라 그대로 둔다.
 - front matter `made`에 참여한 팀마다 그 주에 만든 것을 짧게 쓴다. (예: `Doumy: "게임 DOUMY"`) 홈 화면의 팀 카드와 주차별 기록판에 나온다. 메모에 근거가 있어야 하고, 쉰 팀은 넣지 않는다. 학생 이름(가명 포함)·학교·장소는 넣지 않는다.
@@ -52,13 +52,13 @@
 ## 주간 글쓰기 (/weekly-post)
 
 - 모든 팀의 수업 기록은 글로 발행한다. 선생님이 특정 수업에 영상을 따로 요청한 경우에만 그 요청 범위에서 녹화하거나 첨부한다. 녹화본이 있거나 이전 주에 보강 영상을 올렸어도 자동으로 넣지 않는다.
-- 영상 탭에 게시해 달라는 요청을 받으면 `content/videos/index.md`의 `weeks`에 월요일부터 일요일까지 한 주당 한 항목만 둔다. `date`는 그 주 수업 자료의 기준일이다. 뉴스·이론·퀴즈는 주마다 한 번만 연결하고 요청받은 팀 영상만 `summaries`에 넣는다. 각 영상의 `id`는 날짜를 포함한 고유 주소로 유지하고 보강 영상은 `label`에 팀 별칭과 보강을 표시한다.
+- 글 안의 게임 클립과 영상 탭 게시를 구분한다. 글에 클립을 요청한 경우 영상 탭에 함께 등록하지 않는다. 영상 탭에 게시해 달라는 요청을 받으면 `content/videos/index.md`의 `weeks`에 월요일부터 일요일까지 한 주당 한 항목만 둔다. `date`는 그 주 수업 자료의 기준일이다. 뉴스·이론·퀴즈는 주마다 한 번만 연결하고 요청받은 팀 영상만 `summaries`에 넣는다. 각 영상의 `id`는 날짜를 포함한 고유 주소로 유지하고 보강 영상은 `label`에 팀 별칭과 보강을 표시한다.
 - 매주 글은 `/weekly-post [YYYY-MM-DD]`로 쓴다. 브랜치·PR·발행은 `.claude/commands/weekly-post.md`, 글을 쓰고 검토하는 단계는 `.claude/references/post-review.md`, 게임 녹화는 `.claude/skills/record-game/SKILL.md`에 있다.
 - 브랜치는 `main`에서 `post/<팀 별칭 소문자>-week-NN`(예: `post/wanted-week-02`)으로 만든다.
 - 메모는 `notes/YYYY-MM-DD/` 폴더에 `class.md`(공통: 강의 주제, 수업 흐름, 다음 주 예고)와 팀마다 `<team-id>.md`(예: `team1.md`)로 둔다. 쉰 팀은 파일을 만들지 않는다. 미디어 원본은 `notes/YYYY-MM-DD/media/`에 두고 파일 이름 앞에 팀 id(공통이면 `class-`)를 붙인다. 메모 예시는 `notes.example/2026-10-24/`에 있다.
 - 실명과 가명의 대응은 `.private/roster.yaml`에만 둔다. 다른 파일(글, 주석, scratchpad, 커밋 메시지, PR 본문)에는 남기지 않는다.
 - 윤문과 `fact-checker`·`content-reviewer`·`privacy-reviewer`를 거치면 바로 PR을 열고 PR 본문에 글 미리 보기(`tools/pr-preview.py`: 그림·영상을 PR 브랜치 주소로 바꾼 글)를 넣는다. 로컬 `hugo server` 미리 보기는 띄우지 않는다. 사람이 PR 본문을 보고 고칠 점을 말하면(세션이나 PR 댓글) 같은 PR 브랜치에 고쳐 올리고(고친 범위만큼 다시 검토), 괜찮으면 사람이 머지해 바로 발행된다.
-- 수업이 끝나고 30분 뒤 ai-class의 `after-class` 예약(일정은 ai-class `teams/schedule.md`)이 오락실 게임 PR을 만든 뒤 `/auto-preview <날짜> <팀>`으로 그 수업의 이 과정을 자동으로 돌려 미리 보기가 든 PR을 만들어 둔다. 인자 없이 부르면 지난 7일 안에 끝났고 아직 글이 없는 수업을 모두 찾는다. 사람이 보고 머지하면 발행된다. 인자 없이 돌 때는 `tools/ended-classes.sh`가 ai-class를 pull해 날짜 파일에서 읽으므로, 일정이 달·주마다 바뀌어도 ai-class에 날짜 파일만 올리면 된다. 수업 정리는 AI 앱에서 만든 「수업 정리 <팀 별칭> <YYYY-MM-DD>」 아티팩트에서 가져온다. 자세한 순서는 `.claude/skills/auto-preview/SKILL.md`에 있다.
+- 수업이 끝나고 30분 뒤 ai-class의 `after-class` 예약(일정은 ai-class `teams/schedule.md`)이 오락실 게임 PR을 만든 뒤 `/auto-preview <날짜> <팀>`으로 그 수업의 이 과정을 자동으로 돌려 미리 보기가 든 PR을 만들어 둔다. 인자 없이 부르면 지난 7일 안에 끝났고 아직 글이 없는 수업을 모두 찾는다. 사람이 보고 머지하면 발행된다. 인자 없이 돌 때는 `tools/ended-classes.sh`가 ai-class를 pull해 날짜 파일에서 읽으므로, 일정이 달·주마다 바뀌어도 ai-class에 날짜 파일만 올리면 된다. 파일로 받은 게임은 같은 폴더의 `notes-<날짜>.md`에서, AI 앱으로 받은 게임은 본인의 「수업 정리 <팀 별칭> <YYYY-MM-DD>」 아티팩트에서 수업 정리를 가져온다. 자세한 순서는 `.claude/skills/auto-preview/SKILL.md`에 있다.
 
 ## 월간 AI 프로그램 일정 (/monthly-programs)
 - 매달 첫 월요일에 예약 작업이 `/monthly-programs`로 초·중·고 AI 캠프·교육·대회 일정을 확인해 `data/events.yaml`(달력)을 PR로 고치고 학생·부모 안내문을 만든다. 순서는 `.claude/skills/monthly-programs/SKILL.md`에 있다.
