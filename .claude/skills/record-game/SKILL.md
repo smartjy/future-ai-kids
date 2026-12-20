@@ -22,15 +22,9 @@ allowed-tools: Read, Grep, Glob, Edit, Write, mcp__claude-artifacts__list_artifa
    - 내장 이미지(`data:image`, png·jpg 참조) 여부. 사진이 들어 있으면 얼굴·이름표가 없는지 먼저 보고, 있으면 멈추고 사람에게 알린다.
    - 공유 저장소(랭킹 등)는 로컬 사본에서 연결되지 않는다. 다른 사람의 닉네임이 화면에 나오지 않는지 녹화 뒤 확인한다.
 
-## 2-A. 예약(Codex)에서 녹화 데이터 만들기
+## 2. 요청받은 수업만 녹화하기
 
-Codex 샌드박스에서는 Chrome이 켜지지 않고, Codex가 쓴 JavaScript는 샌드박스 밖에서 돌리지 않는다. 예약에서는 녹화 데이터만 만든다.
-
-1. 게임 사본(`bot.html`)과 읽기용 훅은 만들지 않는다. ai-class `~/.class-after/run.sh`가 Codex를 부르기 전에 선생님 원본 게임을 Codex가 쓸 수 없는 곳에 떠 두고 그 사본으로 녹화한다. 상태는 게임의 전역 이름(최상위 `let`·`const`·`var` 포함)으로 읽는다.
-2. 녹화 데이터를 메인 작업 폴더의 `_workspace/rec/<team-id>-rec.json`에 쓴다. team-id는 `run.sh`가 넘긴 것이다. 형식은 ai-class `.claude/skills/after-class/recorder/record.js` 맨 위 설명(허용된 키 누르기·클릭·글자 넣기·기다리기, 시간, 화면 크기, 읽을 상태 값)이고, 거기 없는 키를 쓰면 녹화기가 거부한다. 닉네임 칸이 있으면 실제 사람 이름이 아닌 값을 쓰고 팀 메모에 적는다.
-3. 마지막 메시지 첫 줄을 「녹화: <team-id>」로 쓰고 멈춘다. `run.sh`가 고정 녹화기(Mac mini `~/.class-recorder/record.js`)로 3분 제한 안에서 녹화하고(외부 요청은 게임이 쓰는 CDN·글꼴만), 녹화 파일과 진행 기록(`_workspace/rec/out-<team-id>/`)을 새 Codex 실행에 넘긴다. 녹화 요청은 두 번까지다. 그다음 「3. 녹화본 옮기기」로 간다.
-
-## 2-B. 손으로 녹화하기
+선생님이 지정한 팀과 수업 날짜에만 적용한다. 예약 실행에서는 녹화하지 않는다. Mac mini의 고정 녹화기 시험은 게시 요청이 아니다. Codex가 쓴 JavaScript를 샌드박스 밖에서 실행하지 않는다. 녹화할 수 없으면 이유를 알린다.
 
 1. `_workspace/game/<team-id>/index.html`의 사본 `bot.html`에만 읽기용 훅을 한 줄 더한다. (예: 게임 상태 객체를 만든 바로 뒤에 `window.__game = game;`) **게임 로직은 바꾸지 않는다.** `index.html`은 그대로 둔다.
 2. 이 스킬 폴더의 `rec-template.js`를 `_workspace/rec/<team-id>-rec.js`로 복사하고 「바꿀 곳」 네 군데만 고친다.
