@@ -170,6 +170,8 @@ if [ -s "$MEDIA_FILES" ]; then
         fi
         expected=""
         case "$path" in
+          content/videos/doumy-2026-12-20.mp4) expected="8c5812824d22d9ca52b05d455ddda289036a901be822b78ee6cb9fa9fdc0b277" ;;
+          content/videos/bsil-2026-12-20.mp4) expected="063ea99f2cc57873629a94c04361e21b61640a7873279e9a9c3d0a3a8400e29c" ;;
           content/videos/news-2026-12-19.mp4) expected="dd62a337e0fdbac5ea6ac1747d92a0abfa1eb793b4d867f20854b0a11fca60a0" ;;
           content/videos/wanted-2026-12-19.mp4) expected="deead507799944c800c35ced573657b3705a0b4b382e2121741c659a7b50448d" ;;
           content/videos/theory-2026-12-19.mp4) expected="e3c866dbf62e8e2697e1392ad45768de98f2cf23167c55a34abb1ea2eb77cee0" ;;
