@@ -1,22 +1,27 @@
-// 날짜마다 하나씩 보여 준다. JS가 꺼져 있으면 앵커로 모든 구간을 읽을 수 있다.
-const days = document.querySelectorAll('.fk-day');
+// 기본 화면은 주별 목록이다. 직접 공유한 영상과 장면 주소도 유지한다.
+const weeks = document.querySelectorAll('.fk-week');
 const videos = document.querySelectorAll('.fk-film video');
 function showTopic(scroll) {
   const target = document.getElementById(location.hash.slice(1));
-  for (const day of days) {
-    const sections = day.querySelectorAll('.fk-film');
-    const current = (day.contains(target) && target.closest('.fk-film')) || sections[0];
-    for (const section of sections) {
+  const current = target?.closest('.fk-film');
+  for (const week of weeks) {
+    week.hidden = Boolean(current && !week.contains(current));
+    const list = week.querySelector('.fk-week-list');
+    list.hidden = Boolean(current);
+    for (const section of week.querySelectorAll('.fk-film')) {
       section.hidden = section !== current;
       if (section.hidden) section.querySelector('video').pause();
     }
-    for (const link of day.querySelectorAll('.fk-topics a')) {
-      if (link.hash === '#' + current.id) link.setAttribute('aria-current', 'location');
-      else link.removeAttribute('aria-current');
+    if (scroll && week.contains(target)) {
+      const focus = current ? current.querySelector('h3') :
+        Array.from(list.querySelectorAll('a')).find(a => a.hash === previous);
+      focus?.focus({preventScroll: true});
+      week.scrollIntoView({block: 'start'});
     }
-    if (scroll && day.contains(target)) day.scrollIntoView({block:'start'});
   }
+  previous = current ? '#' + current.id : '';
 }
+let previous = '';
 showTopic(Boolean(location.hash));
 window.addEventListener('hashchange', () => showTopic(true));
 for (const video of videos) {
