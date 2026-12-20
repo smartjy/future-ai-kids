@@ -25,9 +25,7 @@ allowed-tools: Read, Grep, Glob, Edit, Write, Skill, Agent, Bash(git status:*), 
   - AI 앱 대화 정리: 학생들이 AI 앱에 보낸 요청을 정리한 글을 사람이 붙여 넣으면, 한 팀 것이면 `<team-id>.md`로 저장하고 머리에 출처(「사람이 붙여 넣은 AI 앱 대화 정리」)를 적는다. 세션은 AI 앱의 대화 기록을 직접 읽을 수 없다. 사람에게 붙여 달라고 하고, 앱의 로컬 저장소(`~/Library/Application Support/` 등)를 뒤지지 않는다. 정리에 「아이들과 해 보기」처럼 누가 한 일인지 모호한 문장이 있으면 수업에서 학생들이 한 일인지 먼저 묻는다.
   - `class.md`가 없으면 첫 섹션 제목(그 주 주제)은 메모의 흐름으로 짓고, 사람에게 보여 줄 때 「사람이 정할 것」에 넣는다.
 - **미디어 위치**: 사진·영상 원본은 `notes/YYYY-MM-DD/media/`에 둔다. 파일 이름 앞에 팀 id(공통이면 `class-`)를 붙인다.
-- **게임 영상**: 글에는 정리한 수업 내용과 그 주 게임 영상(게임 화면 녹화)이 함께 들어간다. 참여 팀마다 `media/`에 `<team-id>-game.*`(mp4/webm/mov) 같은 게임 화면 녹화가 있는지 직접 본다.
-  - 게임 녹화는 사람이 하지 않는다. 없으면 4단계에서 세션이 `/record-game`으로 녹화한다. 사람에게는 녹화를 부탁하지 말고, 그 주 수업이 끝났을 때의 최신 게임 링크(아티팩트 URL)만 받는다. 링크를 모르면 `/record-game` 1단계대로 최근 아티팩트 목록을 보여 주고 고르게 한다.
-  - 그 주에 게임을 만들지 않았다고 사람이 확인한 팀만 영상 없이 쓴다. 그 사실은 PR 본문 「사용한 미디어」에 적는다.
+- **영상은 요청한 경우만**. 별도 요청이 없으면 글을 쓰고 영상 유무나 게임 링크를 묻지 않는다. 게임 녹화를 요청받았을 때만 해당 팀의 원본을 확인하고, 없으면 4단계에서 `/record-game`을 따른다.
   - 녹음 앱의 소리 파일(`audio.mp4` 등)은 영상이 아니다. 소리는 쓰지 않으므로 글에 넣지 않는다.
 
 주차는 팀별로 센다. `NN`은 `content/posts/*/index.md` 중 front matter `teams`에 그 팀이 들어간 글 수에 1을 더한 두 자리 번호다. (예: Doumy가 두 번 수업했으면 Doumy의 다음 글은 `03`) 한 글에 들어갈 팀들의 주차가 서로 다르면 멈추고 사람에게 묻는다. 지금까지는 팀별로 글·브랜치·PR을 나눴다. (예: 2026-11-07에 Bsil `week-01`과 Wanted `week-03`을 따로 냈다) 나누자고 하면 팀마다 2단계부터 따로 진행한다. 같은 날짜의 다른 팀 글이 있어도 팀마다 따로 낸다. 나눈 글은 팀마다 worktree를 따로 만들어(2단계) 그 안에서 커밋한다. 같은 날짜에 주차 번호까지 같아 폴더 이름이 겹치는 경우만 멈추고 묻는다.
@@ -61,7 +59,7 @@ hugo new content posts/YYYY-MM-DD-week-NN
 
 `.claude/references/post-review.md`의 순서대로 작성하고 검토한다.
 
-- 사진·영상(게임 영상이 없으면 `/record-game`으로 녹화), `post-writer` 초안, `/humanize-korean` 윤문(`tools/humanize-body.sh`), `tools/privacy-check.sh`, `fact-checker`, `content-reviewer`, `privacy-reviewer`를 차례로 거친다.
+- 사진과 별도로 요청받은 영상, `post-writer` 초안, `/humanize-korean` 윤문(`tools/humanize-body.sh`), `tools/privacy-check.sh`, `fact-checker`, `content-reviewer`, `privacy-reviewer`를 차례로 거친다.
 - 네이버 요약본(`naver.md`)은 지금 중단 상태라 건너뛴다. 다시 운영하면 `post-writer`에 작업 `요약본`을 맡기고 `AGENTS.md` 「네이버 블로그 요약본」 규칙을 따른다.
 - 별도 초안 승인 없이 검토를 마치면 5단계로 간다.
 

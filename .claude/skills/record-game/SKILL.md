@@ -1,6 +1,6 @@
 ---
 name: record-game
-description: 학생 팀이 AI 앱에서 만든 게임(아티팩트)을 로컬 사본으로 실행해 자동 조작으로 화면을 녹화하고, 글에 넣을 클립·대표 이미지·클립 프레임까지 만든다. 그 주 게임 화면 녹화가 notes/에 없을 때 /weekly-post가 부른다. 「게임 영상 녹화해 줘」, 「게임 영상 추가해 줘」, /record-game에 사용한다.
+description: 학생 팀이 AI 앱에서 만든 게임(아티팩트)을 로컬 사본으로 실행해 자동 조작으로 화면을 녹화하고, 글에 넣을 클립·대표 이미지·클립 프레임까지 만든다. 선생님이 특정 수업의 게임 영상 제작을 명시적으로 요청했을 때만 부른다. 「게임 영상 녹화해 줘」, 「게임 영상 추가해 줘」, /record-game에 사용한다.
 argument-hint: "<수업 날짜 YYYY-MM-DD> <team-id> [아티팩트 URL]"
 allowed-tools: Read, Grep, Glob, Edit, Write, mcp__claude-artifacts__list_artifacts, mcp__claude-artifacts__read_artifact, Bash(ls:*), Bash(cp:*), Bash(mkdir:*), Bash(node:*), Bash(ffmpeg:*), Bash(ffprobe:*), Bash(python3:*), Bash(./tools/clip.sh:*), Bash(./tools/frames.sh:*), Bash(./tools/strip-metadata.sh:*), Bash(./tools/privacy-check.sh:*)
 ---

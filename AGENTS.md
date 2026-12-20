@@ -50,6 +50,9 @@
 - 다시 운영할 때의 세부 규칙(요약본 형식, 링크, 이미지, 발행 순서)은 `.claude/references/naver.md`에 있다.
 
 ## 주간 글쓰기 (/weekly-post)
+
+- 모든 팀의 수업 기록은 글로 발행한다. 선생님이 특정 수업에 영상을 따로 요청한 경우에만 그 요청 범위에서 녹화하거나 첨부한다. 녹화본이 있거나 이전 주에 보강 영상을 올렸어도 자동으로 넣지 않는다.
+- 영상 탭에 게시해 달라는 요청을 받으면 `content/videos/index.md`의 `weeks`에 월요일부터 일요일까지 한 주당 한 항목만 둔다. `date`는 그 주 수업 자료의 기준일이다. 뉴스·이론·퀴즈는 주마다 한 번만 연결하고 요청받은 팀 영상만 `summaries`에 넣는다. 각 영상의 `id`는 날짜를 포함한 고유 주소로 유지하고 보강 영상은 `label`에 팀 별칭과 보강을 표시한다.
 - 매주 글은 `/weekly-post [YYYY-MM-DD]`로 쓴다. 브랜치·PR·발행은 `.claude/commands/weekly-post.md`, 글을 쓰고 검토하는 단계는 `.claude/references/post-review.md`, 게임 녹화는 `.claude/skills/record-game/SKILL.md`에 있다.
 - 브랜치는 `main`에서 `post/<팀 별칭 소문자>-week-NN`(예: `post/wanted-week-02`)으로 만든다.
 - 메모는 `notes/YYYY-MM-DD/` 폴더에 `class.md`(공통: 강의 주제, 수업 흐름, 다음 주 예고)와 팀마다 `<team-id>.md`(예: `team1.md`)로 둔다. 쉰 팀은 파일을 만들지 않는다. 미디어 원본은 `notes/YYYY-MM-DD/media/`에 두고 파일 이름 앞에 팀 id(공통이면 `class-`)를 붙인다. 메모 예시는 `notes.example/2026-10-24/`에 있다.
